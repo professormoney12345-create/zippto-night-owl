@@ -68,4 +68,4 @@ streamlit run app.py
 
 ## Deployment
 - **Streamlit Community Cloud:** Main file path `app.py` (uses relative paths under `data/app/`).
-- **Live dashboard URL:** *(add after deploying)*
+- **Live dashboard URL:** https://zippto-night-owl-klclptdiovsfoe95eljrrp.streamlit.app/
