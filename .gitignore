@@ -1,0 +1,21 @@
+# Raw dataset (download separately; see README.md)
+data/raw/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & local config
+.env
+.env.*
+.streamlit/secrets.toml
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.log

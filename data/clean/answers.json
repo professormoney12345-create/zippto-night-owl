@@ -1,0 +1,319 @@
+{
+  "questions": {
+    "Q01": {
+      "title": "Delivered orders after cleaning (all 16 weeks)",
+      "sql": "SELECT\n    COUNT(*) AS delivered_orders\nFROM read_parquet('data/clean/orders_clean.parquet')",
+      "rows": [
+        {
+          "delivered_orders": 316981
+        }
+      ]
+    },
+    "Q02": {
+      "title": "Net GMV (GMV minus refunds) by city since launch, ranked",
+      "sql": "SELECT\n    ROW_NUMBER() OVER (ORDER BY SUM(gmv - refund_amount) DESC) AS rank,\n    city,\n    COUNT(*) AS delivered_orders,\n    ROUND(SUM(gmv), 2) AS gmv_inr,\n    ROUND(SUM(refund_amount), 2) AS refunds_inr,\n    ROUND(SUM(gmv - refund_amount), 2) AS net_gmv_inr\nFROM read_parquet('data/clean/orders_clean.parquet')\nWHERE since_launch = TRUE\nGROUP BY city\nORDER BY rank",
+      "rows": [
+        {
+          "rank": 1,
+          "city": "Bengaluru",
+          "delivered_orders": 58749,
+          "gmv_inr": 32768928.7,
+          "refunds_inr": 645156.96,
+          "net_gmv_inr": 32123771.74
+        },
+        {
+          "rank": 2,
+          "city": "Mumbai",
+          "delivered_orders": 53326,
+          "gmv_inr": 29750190.0,
+          "refunds_inr": 586162.51,
+          "net_gmv_inr": 29164027.49
+        },
+        {
+          "rank": 3,
+          "city": "Gurugram",
+          "delivered_orders": 31009,
+          "gmv_inr": 17351666.92,
+          "refunds_inr": 334294.26,
+          "net_gmv_inr": 17017372.66
+        },
+        {
+          "rank": 4,
+          "city": "Hyderabad",
+          "delivered_orders": 30642,
+          "gmv_inr": 17133019.82,
+          "refunds_inr": 317167.3,
+          "net_gmv_inr": 16815852.52
+        }
+      ]
+    },
+    "Q03": {
+      "title": "Share of orders since launch that are night orders (%)",
+      "sql": "SELECT\n    COUNT(*) AS total_orders_since_launch,\n    COUNT(*) FILTER (WHERE is_night) AS night_orders,\n    COUNT(*) FILTER (WHERE NOT is_night) AS day_orders,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE is_night) / COUNT(*), 2) AS night_share_pct\nFROM read_parquet('data/clean/orders_clean.parquet')\nWHERE since_launch = TRUE",
+      "rows": [
+        {
+          "total_orders_since_launch": 173726,
+          "night_orders": 29343,
+          "day_orders": 144383,
+          "night_share_pct": 16.89
+        }
+      ]
+    },
+    "Q04": {
+      "title": "Average order value (GMV) of night and day orders since launch",
+      "sql": "SELECT\n    day_part,\n    COUNT(*) AS orders,\n    ROUND(SUM(gmv), 2) AS total_gmv_inr,\n    ROUND(AVG(gmv), 2) AS aov_gmv_inr\nFROM read_parquet('data/clean/orders_clean.parquet')\nWHERE since_launch = TRUE\nGROUP BY day_part\nORDER BY day_part DESC",
+      "rows": [
+        {
+          "day_part": "night",
+          "orders": 29343,
+          "total_gmv_inr": 13940154.26,
+          "aov_gmv_inr": 475.08
+        },
+        {
+          "day_part": "day",
+          "orders": 144383,
+          "total_gmv_inr": 83063651.18,
+          "aov_gmv_inr": 575.3
+        }
+      ]
+    },
+    "Q05": {
+      "title": "On-time % (delivered within promised minutes) for night and day since launch",
+      "sql": "SELECT\n    day_part,\n    COUNT(*) AS orders,\n    COUNT(*) FILTER (WHERE delivered_minutes <= promised_minutes) AS on_time_orders,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE delivered_minutes <= promised_minutes) / COUNT(*), 2) AS on_time_pct\nFROM read_parquet('data/clean/orders_clean.parquet')\nWHERE since_launch = TRUE\nGROUP BY day_part\nORDER BY day_part DESC",
+      "rows": [
+        {
+          "day_part": "night",
+          "orders": 29343,
+          "on_time_orders": 23566,
+          "on_time_pct": 80.31
+        },
+        {
+          "day_part": "day",
+          "orders": 144383,
+          "on_time_orders": 96136,
+          "on_time_pct": 66.58
+        }
+      ]
+    },
+    "Q06": {
+      "title": "Contribution margin per order for night and day since launch",
+      "sql": "WITH launch_nights AS (\n    SELECT d::DATE AS night_date\n    FROM generate_series(DATE '2026-09-28', DATE '2026-11-22', INTERVAL 1 DAY) AS t(d)\n),\nnight_store_nights AS (\n    SELECT\n        COUNT(DISTINCT s.store_id) AS night_stores,\n        COUNT(DISTINCT n.night_date) AS total_nights,\n        COUNT(*) AS store_nights,\n        COUNT(*) * 2300.0 AS total_night_store_cost_inr\n    FROM read_csv_auto('data/raw/stores.csv') s\n    CROSS JOIN launch_nights n\n    WHERE s.night_enabled = TRUE\n),\norder_costs AS (\n    SELECT\n        o.day_part,\n        COUNT(*) AS orders,\n        SUM(0.22 * (o.gmv - o.discount) + o.delivery_fee) AS net_revenue_inr,\n        SUM(0.22 * o.refund_amount) AS refund_margin_loss_inr,\n        SUM(r.rider_cost_per_order) AS rider_cost_inr,\n        SUM(7.0) AS packaging_cost_inr\n    FROM read_parquet('data/clean/orders_clean.parquet') o\n    JOIN read_csv_auto('data/raw/cost_rider_by_hour.csv') r\n      ON o.hour_ist = r.hour\n    WHERE o.since_launch = TRUE\n    GROUP BY o.day_part\n)\nSELECT\n    oc.day_part,\n    oc.orders,\n    ROUND(oc.net_revenue_inr, 2) AS net_revenue_inr,\n    ROUND(oc.refund_margin_loss_inr, 2) AS refund_margin_loss_inr,\n    ROUND(oc.rider_cost_inr, 2) AS rider_cost_inr,\n    ROUND(oc.packaging_cost_inr, 2) AS packaging_cost_inr,\n    CASE\n        WHEN oc.day_part = 'night' THEN nsn.total_night_store_cost_inr\n        ELSE 0.0\n    END AS store_cost_inr,\n    CASE\n        WHEN oc.day_part = 'night' THEN nsn.night_stores\n        ELSE 0\n    END AS night_stores_counted,\n    CASE\n        WHEN oc.day_part = 'night' THEN nsn.total_nights\n        ELSE 0\n    END AS nights_counted,\n    CASE\n        WHEN oc.day_part = 'night' THEN nsn.store_nights\n        ELSE 0\n    END AS store_nights_counted,\n    ROUND(\n        oc.net_revenue_inr\n        - oc.refund_margin_loss_inr\n        - oc.rider_cost_inr\n        - oc.packaging_cost_inr\n        - CASE WHEN oc.day_part = 'night' THEN nsn.total_night_store_cost_inr ELSE 0.0 END,\n        2\n    ) AS total_cm_inr,\n    ROUND(\n        (\n            oc.net_revenue_inr\n            - oc.refund_margin_loss_inr\n            - oc.rider_cost_inr\n            - oc.packaging_cost_inr\n            - CASE WHEN oc.day_part = 'night' THEN nsn.total_night_store_cost_inr ELSE 0.0 END\n        ) / oc.orders,\n        2\n    ) AS cm_per_order_inr\nFROM order_costs oc\nCROSS JOIN night_store_nights nsn\nORDER BY oc.day_part DESC",
+      "rows": [
+        {
+          "day_part": "night",
+          "orders": 29343,
+          "net_revenue_inr": 3336581.57,
+          "refund_margin_loss_inr": 83379.62,
+          "rider_cost_inr": 1701894.0,
+          "packaging_cost_inr": 205401.0,
+          "store_cost_inr": 2060800.0,
+          "night_stores_counted": 16,
+          "nights_counted": 56,
+          "store_nights_counted": 896,
+          "total_cm_inr": -714893.05,
+          "cm_per_order_inr": -24.36
+        },
+        {
+          "day_part": "day",
+          "orders": 144383,
+          "net_revenue_inr": 20067264.76,
+          "refund_margin_loss_inr": 330832.2,
+          "rider_cost_inr": 5026270.0,
+          "packaging_cost_inr": 1010681.0,
+          "store_cost_inr": 0.0,
+          "night_stores_counted": 0,
+          "nights_counted": 0,
+          "store_nights_counted": 0,
+          "total_cm_inr": 13699481.55,
+          "cm_per_order_inr": 94.88
+        }
+      ]
+    },
+    "Q07": {
+      "title": "City with the most negative contribution margin per night order",
+      "sql": "WITH launch_nights AS (\n    SELECT d::DATE AS night_date\n    FROM generate_series(DATE '2026-09-28', DATE '2026-11-22', INTERVAL 1 DAY) AS t(d)\n),\ncity_store_costs AS (\n    SELECT\n        s.city,\n        COUNT(DISTINCT s.store_id) AS night_stores,\n        COUNT(DISTINCT n.night_date) AS total_nights,\n        COUNT(*) AS store_nights,\n        COUNT(*) * 2300.0 AS store_cost_inr\n    FROM read_csv_auto('data/raw/stores.csv') s\n    CROSS JOIN launch_nights n\n    WHERE s.night_enabled = TRUE\n    GROUP BY s.city\n),\ncity_order_costs AS (\n    SELECT\n        o.city,\n        COUNT(*) AS night_orders,\n        SUM(0.22 * (o.gmv - o.discount) + o.delivery_fee) AS net_revenue_inr,\n        SUM(0.22 * o.refund_amount) AS refund_margin_loss_inr,\n        SUM(r.rider_cost_per_order) AS rider_cost_inr,\n        SUM(7.0) AS packaging_cost_inr\n    FROM read_parquet('data/clean/orders_clean.parquet') o\n    JOIN read_csv_auto('data/raw/cost_rider_by_hour.csv') r\n      ON o.hour_ist = r.hour\n    WHERE o.since_launch = TRUE AND o.is_night = TRUE\n    GROUP BY o.city\n)\nSELECT\n    coc.city,\n    coc.night_orders,\n    csc.night_stores,\n    csc.total_nights,\n    csc.store_nights,\n    ROUND(coc.net_revenue_inr, 2) AS net_revenue_inr,\n    ROUND(coc.refund_margin_loss_inr, 2) AS refund_margin_loss_inr,\n    ROUND(coc.rider_cost_inr, 2) AS rider_cost_inr,\n    ROUND(coc.packaging_cost_inr, 2) AS packaging_cost_inr,\n    ROUND(csc.store_cost_inr, 2) AS store_cost_inr,\n    ROUND(\n        coc.net_revenue_inr\n        - coc.refund_margin_loss_inr\n        - coc.rider_cost_inr\n        - coc.packaging_cost_inr\n        - csc.store_cost_inr,\n        2\n    ) AS total_night_cm_inr,\n    ROUND(\n        (\n            coc.net_revenue_inr\n            - coc.refund_margin_loss_inr\n            - coc.rider_cost_inr\n            - coc.packaging_cost_inr\n            - csc.store_cost_inr\n        ) / coc.night_orders,\n        2\n    ) AS night_cm_per_order_inr\nFROM city_order_costs coc\nJOIN city_store_costs csc\n  ON coc.city = csc.city\nORDER BY night_cm_per_order_inr ASC",
+      "rows": [
+        {
+          "city": "Hyderabad",
+          "night_orders": 5061,
+          "night_stores": 4,
+          "total_nights": 56,
+          "store_nights": 224,
+          "net_revenue_inr": 580268.83,
+          "refund_margin_loss_inr": 12804.24,
+          "rider_cost_inr": 293538.0,
+          "packaging_cost_inr": 35427.0,
+          "store_cost_inr": 515200.0,
+          "total_night_cm_inr": -276700.42,
+          "night_cm_per_order_inr": -54.67
+        },
+        {
+          "city": "Gurugram",
+          "night_orders": 5239,
+          "night_stores": 4,
+          "total_nights": 56,
+          "store_nights": 224,
+          "net_revenue_inr": 590355.05,
+          "refund_margin_loss_inr": 14841.95,
+          "rider_cost_inr": 303862.0,
+          "packaging_cost_inr": 36673.0,
+          "store_cost_inr": 515200.0,
+          "total_night_cm_inr": -280221.9,
+          "night_cm_per_order_inr": -53.49
+        },
+        {
+          "city": "Mumbai",
+          "night_orders": 8973,
+          "night_stores": 4,
+          "total_nights": 56,
+          "store_nights": 224,
+          "net_revenue_inr": 1014023.42,
+          "refund_margin_loss_inr": 26296.29,
+          "rider_cost_inr": 520434.0,
+          "packaging_cost_inr": 62811.0,
+          "store_cost_inr": 515200.0,
+          "total_night_cm_inr": -110717.87,
+          "night_cm_per_order_inr": -12.34
+        },
+        {
+          "city": "Bengaluru",
+          "night_orders": 10070,
+          "night_stores": 4,
+          "total_nights": 56,
+          "store_nights": 224,
+          "net_revenue_inr": 1151934.28,
+          "refund_margin_loss_inr": 29437.14,
+          "rider_cost_inr": 584060.0,
+          "packaging_cost_inr": 70490.0,
+          "store_cost_inr": 515200.0,
+          "total_night_cm_inr": -47252.86,
+          "night_cm_per_order_inr": -4.69
+        }
+      ]
+    },
+    "Q08": {
+      "title": "Night repeat rate (% of night customers with 2+ night orders since launch)",
+      "sql": "WITH customer_night_orders AS (\n    SELECT\n        customer_id,\n        COUNT(*) AS night_orders\n    FROM read_parquet('data/clean/orders_clean.parquet')\n    WHERE since_launch = TRUE AND is_night = TRUE\n    GROUP BY customer_id\n)\nSELECT\n    COUNT(*) AS night_customers,\n    COUNT(*) FILTER (WHERE night_orders >= 2) AS repeat_night_customers,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE night_orders >= 2) / COUNT(*), 2) AS night_repeat_rate_pct\nFROM customer_night_orders",
+      "rows": [
+        {
+          "night_customers": 8968,
+          "repeat_night_customers": 7687,
+          "night_repeat_rate_pct": 85.72
+        }
+      ]
+    },
+    "Q09": {
+      "title": "Refund rate (refunded GMV as % of GMV) for night and day since launch",
+      "sql": "SELECT\n    day_part,\n    COUNT(*) AS orders,\n    COUNT(*) FILTER (WHERE is_refunded) AS refunded_orders,\n    ROUND(SUM(gmv), 2) AS gmv_inr,\n    ROUND(SUM(refund_amount), 2) AS refunded_gmv_inr,\n    ROUND(100.0 * SUM(refund_amount) / SUM(gmv), 2) AS refund_rate_pct\nFROM read_parquet('data/clean/orders_clean.parquet')\nWHERE since_launch = TRUE\nGROUP BY day_part\nORDER BY day_part DESC",
+      "rows": [
+        {
+          "day_part": "night",
+          "orders": 29343,
+          "refunded_orders": 1357,
+          "gmv_inr": 13940154.26,
+          "refunded_gmv_inr": 378998.28,
+          "refund_rate_pct": 2.72
+        },
+        {
+          "day_part": "day",
+          "orders": 144383,
+          "refunded_orders": 4320,
+          "gmv_inr": 83063651.18,
+          "refunded_gmv_inr": 1503782.75,
+          "refund_rate_pct": 1.81
+        }
+      ]
+    },
+    "Q10": {
+      "title": "Duplicate order rows removed (computed directly from raw orders.csv)",
+      "sql": "SELECT\n    COUNT(*) AS raw_rows,\n    COUNT(DISTINCT (order_id, status)) AS unique_order_status_pairs,\n    COUNT(*) - COUNT(DISTINCT (order_id, status)) AS duplicate_rows_removed\nFROM read_csv(\n    'data/raw/orders.csv',\n    header = TRUE,\n    types = {'order_id': 'VARCHAR', 'status': 'VARCHAR'}\n)",
+      "rows": [
+        {
+          "raw_rows": 340249,
+          "unique_order_status_pairs": 336547,
+          "duplicate_rows_removed": 3702
+        }
+      ]
+    },
+    "Q11": {
+      "title": "Raw rows with timestamps stamped in UTC (ending in 'Z')",
+      "sql": "SELECT\n    COUNT(*) AS raw_rows,\n    COUNT(*) FILTER (WHERE RIGHT(created_at, 1) = 'Z') AS raw_utc_rows,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE RIGHT(created_at, 1) = 'Z') / COUNT(*), 2) AS raw_utc_share_pct\nFROM read_csv(\n    'data/raw/orders.csv',\n    header = TRUE,\n    types = {'created_at': 'VARCHAR'}\n)",
+      "rows": [
+        {
+          "raw_rows": 340249,
+          "raw_utc_rows": 102224,
+          "raw_utc_share_pct": 30.04
+        }
+      ]
+    },
+    "Q12": {
+      "title": "Experiment night orders per assigned user and % lift since launch",
+      "sql": "WITH user_night_orders AS (\n    SELECT\n        customer_id,\n        COUNT(*) AS night_orders\n    FROM read_parquet('data/clean/orders_clean.parquet')\n    WHERE since_launch = TRUE AND is_night = TRUE\n    GROUP BY customer_id\n),\ngroup_stats AS (\n    SELECT\n        e.experiment_group,\n        COUNT(*) AS assigned_users,\n        COALESCE(SUM(u.night_orders), 0)::BIGINT AS night_orders,\n        COALESCE(SUM(u.night_orders), 0)::DOUBLE / COUNT(*) AS night_orders_per_user\n    FROM read_csv_auto('data/raw/experiment_assignment.csv') e\n    LEFT JOIN user_night_orders u\n      ON e.customer_id = u.customer_id\n    GROUP BY e.experiment_group\n),\npivoted AS (\n    SELECT\n        MAX(CASE WHEN experiment_group = 'free_delivery' THEN assigned_users END) AS fd_users,\n        MAX(CASE WHEN experiment_group = 'free_delivery' THEN night_orders END) AS fd_orders,\n        MAX(CASE WHEN experiment_group = 'free_delivery' THEN night_orders_per_user END) AS fd_rate,\n        MAX(CASE WHEN experiment_group = 'control' THEN assigned_users END) AS ctrl_users,\n        MAX(CASE WHEN experiment_group = 'control' THEN night_orders END) AS ctrl_orders,\n        MAX(CASE WHEN experiment_group = 'control' THEN night_orders_per_user END) AS ctrl_rate\n    FROM group_stats\n)\nSELECT\n    fd_users AS free_delivery_users,\n    fd_orders AS free_delivery_night_orders,\n    ROUND(fd_rate, 6) AS free_delivery_orders_per_user,\n    ctrl_users AS control_users,\n    ctrl_orders AS control_night_orders,\n    ROUND(ctrl_rate, 6) AS control_orders_per_user,\n    ROUND(fd_rate - ctrl_rate, 6) AS absolute_lift_orders_per_user,\n    ROUND(100.0 * (fd_rate - ctrl_rate) / ctrl_rate, 2) AS lift_pct\nFROM pivoted",
+      "rows": [
+        {
+          "free_delivery_users": 21098,
+          "free_delivery_night_orders": 15754,
+          "free_delivery_orders_per_user": 0.746706,
+          "control_users": 20902,
+          "control_night_orders": 13589,
+          "control_orders_per_user": 0.650129,
+          "absolute_lift_orders_per_user": 0.096577,
+          "lift_pct": 14.85
+        }
+      ]
+    }
+  },
+  "checks": {
+    "store_nights": [
+      {
+        "night_enabled_stores": 16,
+        "nights_since_launch": 56,
+        "total_store_nights": 896,
+        "store_nights_with_orders": 896,
+        "store_nights_with_zero_orders": 0,
+        "launch_start_date": "2026-09-28",
+        "launch_end_date": "2026-11-22"
+      }
+    ],
+    "q06_refund_sensitivity": [
+      {
+        "day_part": "night",
+        "cm_per_order_with_refund_adj": -24.36,
+        "cm_per_order_without_refund_adj": -21.52,
+        "refund_adj_per_order_inr": 2.84
+      },
+      {
+        "day_part": "day",
+        "cm_per_order_with_refund_adj": 94.88,
+        "cm_per_order_without_refund_adj": 97.17,
+        "refund_adj_per_order_inr": 2.29
+      }
+    ],
+    "q07_refund_sensitivity": [
+      {
+        "city": "Hyderabad",
+        "cm_with_refund_adj": -54.67,
+        "cm_without_refund_adj": -52.14,
+        "refund_adj_per_order_inr": 2.53
+      },
+      {
+        "city": "Gurugram",
+        "cm_with_refund_adj": -53.49,
+        "cm_without_refund_adj": -50.65,
+        "refund_adj_per_order_inr": 2.83
+      },
+      {
+        "city": "Mumbai",
+        "cm_with_refund_adj": -12.34,
+        "cm_without_refund_adj": -9.41,
+        "refund_adj_per_order_inr": 2.93
+      },
+      {
+        "city": "Bengaluru",
+        "cm_with_refund_adj": -4.69,
+        "cm_without_refund_adj": -1.77,
+        "refund_adj_per_order_inr": 2.92
+      }
+    ]
+  }
+}
