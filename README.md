@@ -33,6 +33,7 @@ Data analysis, DuckDB SQL queries, unit economics, A/B experiment readout, and i
 | `experiment.py` | Step 4 randomisation, significance, novelty & counterfactual script |
 | `build_app_data.py` | Builds compact `data/app/` files from cleaned outputs |
 | `BRIEF.md` | Original contest brief |
+| `REPORT.md` | **Final report covering M1–M7**, including the 1-page CFO memo |
 | `DATA_QUALITY.md` | Step 1 before/after data quality audit |
 | `ANSWERS.md` | Step 2 answer table for all 12 business questions with SQL & plain-English formulas |
 | `UNIT_ECONOMICS.md` | Step 3 step-by-step GMV → CM analysis & break-even |
