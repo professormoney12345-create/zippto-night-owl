@@ -11,38 +11,42 @@
 > **TO:** Chief Financial Officer, Zippto  
 > **FROM:** Data Analytics Team  
 > **DATE:** 27 December 2026  
-> **SUBJECT:** Recommendation — End Free Night Delivery; Keep Bengaluru, Trial Mumbai, Pause Gurugram & Hyderabad  
+> **SUBJECT:** End Free Night Delivery; Keep Bengaluru, Trial Mumbai, Pause Gurugram & Hyderabad  
 
 ### Decision
-**Stop free night delivery immediately, charge Rs. 25 across all active night orders, keep night delivery open in Bengaluru, run a short 4-week trial in Mumbai, and pause Gurugram and Hyderabad.**
+**Stop free night delivery and charge Rs. 25 per night order.** Keep night delivery in **Bengaluru**. Run a **4-week trial in Mumbai** at Rs. 25: **keep it only if it reaches about 39 orders per store per night, otherwise pause.** **Pause Gurugram and Hyderabad.**
 
-Every piece of this decision matches the data (we do not disagree with any part of it). *Important note: all city-level profit figures below for "everyone pays Rs. 25" are **projections** made by scaling the control group up to 100% of users — not guaranteed outcomes.*
+*All city profit figures below for "everyone pays Rs. 25" are **projections** from scaling the control group up to 100% of users — not guaranteed outcomes.*
+
+### Answer to the Growth Team
+Free delivery gave a **temporary rise in orders**, and it **does not prove a lasting habit**. The extra order lift was strong in Week 9, then faded to zero by Week 16. Meanwhile, daytime orders showed no statistically significant lift.
 
 ### 3 Pieces of Evidence
 
-1. **Free delivery burns cash and its order lift disappeared by Week 16.**  
-   Over the 8 weeks since launch, waiving the Rs. 25 fee lifted night orders by **+14.85%** (`0.7467` vs. `0.6501` orders per assigned user, `p = 1.66 × 10⁻¹⁰`), purely from existing night buyers ordering more often — not from new night customers (`+0.35 pp` conversion, `p = 0.377`). Giving up Rs. 25/order slashed variable margin per order by **41.77%** (Rs. 34.43 vs. Rs. 59.13), losing **Rs. 12.73 more per assigned user** on night profit (`−Rs. 23.36` vs. `−Rs. 10.62`, 95% CI `[−14.35, −11.12]`, `p = 7.3 × 10⁻⁵⁴`) and **−Rs. 7.75/user** across day + night combined (`p = 0.014`). Worse, the lift was a classic launch rush: **+36.57% in Week 9** (`p = 5.6 × 10⁻¹⁷`), falling **−4.26 pp/week** (`p = 0.0022`) to **−0.03% in Week 16** (`p = 0.994`).
+1. **Free delivery loses money and faded out.**  
+   Over 8 weeks, free delivery lifted night orders by **+14.85%** (`p = 1.66 × 10⁻¹⁰`), **mainly from existing night buyers** ordering more often. Conversion barely moved (`+0.35 pp`, `p = 0.377`), though a non-significant result does not prove zero effect. Giving up Rs. 25/order lost **Rs. 12.73 more per user** on night profit than charging Rs. 25 (`−Rs. 23.36` vs. `−Rs. 10.62`, `p = 7.3 × 10⁻⁵⁴`). The lift fell from **+36.57% (Week 9)** to **−0.03% (Week 16, `p = 0.994`)**.
 
-2. **Fixed store rent — not broken order economics — drives the night loss.**  
-   Each night order *already* makes **+Rs. 45.87** blended variable margin (**+Rs. 59.13** with the Rs. 25 fee). The reason night loses **−Rs. 24.36/order** (**−Rs. 714,893.05** over 8 weeks) is the fixed **Rs. 2,300/store/night** cost (`16 stores × 56 nights = Rs. 2,060,800`, or **Rs. 70.23/night order**), which accounts for **58.9%** of the Day → Night margin gap (`+Rs. 94.88 → −Rs. 24.36`), ahead of higher rider pay (**−Rs. 23.19**) and smaller baskets (**−Rs. 21.85** net of discount). At a Rs. 25 fee, each store needs **~38.9 orders/night** to break even.
+2. **Fixed store rent causes the night loss — not order economics.**  
+   Every night order makes **+Rs. 59.13** before store rent when the user pays Rs. 25 (**+Rs. 45.87** blended). Fixed rent (**Rs. 2,300/store/night**, **Rs. 70.23/order**) pulls overall night margin to **−Rs. 24.36/order** (**−Rs. 714,893** over 8 weeks). At Rs. 25/order, a store needs **about 39 orders per night** to break even.
 
-3. **City projections at Rs. 25 fee separate winners from heavy cash drains.**  
-   Scaling the control group (who actually paid Rs. 25) to 100% of users gives these **8-week projections**:
+3. **City projections at Rs. 25 show where nights work.**  
+   *(8-week projections scaling the control group to 100% of users.)*
 
-   | City | Projected orders / store-night [95% CI] | Needed for BE | Projected 8-wk profit (Rs.) | Call |
+   | City | Projected / store-night | Needed for BE | Projected 8-wk profit (Rs.) | Call |
    |---|---:|---:|---:|---|
-   | **Bengaluru** | **42.64** [40.44, 44.85] | 39.10 | **+46,640** *(+Rs. 4.88/order)* | **Keep open** (even lower CI clears BE) |
-   | **Mumbai** | **36.70** [34.66, 38.74] | 39.01 | **−30,530** *(−Rs. 3.71/order)* | **Short 4-wk trial** (2.31 short; rose from 36.09 in W9–12 to 37.30 in W13–16; −Rs. 0.74/order without 22% refund assumption) |
-   | **Hyderabad** | **21.47** [19.93, 23.01] | 37.64 | **−221,347** *(−Rs. 46.02/order)* | **Pause** (57.0% of BE) |
-   | **Gurugram** | **21.10** [19.57, 22.63] | 39.62 | **−240,784** *(−Rs. 50.94/order)* | **Pause** (53.3% of BE) |
+   | **Bengaluru** | **42.64** | 39.10 | **+46,640** | **Keep open** |
+   | **Mumbai** | **36.70** | 39.01 | **−30,530** | **4-wk trial** *(keep at ≥ ~39/night)* |
+   | **Hyderabad** | **21.47** | 37.64 | **−221,347** | **Pause** |
+   | **Gurugram** | **21.10** | 39.62 | **−240,784** | **Pause** |
 
-   Together, Gurugram and Hyderabad represent **−Rs. 462,132** in projected 8-week losses — **more than 100%** of the all-4-cities projected loss (**−Rs. 446,229**). Following this plan gives a projected **+Rs. 16,110** combined 8-week profit across Bengaluru + Mumbai — a **Rs. 731,003** improvement vs. the current **−Rs. 714,893** loss (and **~Rs. 997k** better than extending free delivery to everyone, projected at **−Rs. 981,061**).
+   Together, Gurugram and Hyderabad project **−Rs. 462,132** in losses over 8 weeks. Keeping Bengaluru and trialing Mumbai projects **+Rs. 16,110** — a **Rs. 731,003** improvement vs. the current **−Rs. 714,893** loss (and far better than all-free delivery, projected at **−Rs. 981,061**).
 
-### Key Risks & Mitigations
-- **Price-switch churn:** Users who saw Rs. 0 for 8 weeks may temporarily order less when moved to Rs. 25. *Mitigation:* monitor Bengaluru and Mumbai weekly for 4 weeks; only pause Mumbai if volume stalls below ~39/store-night.
-- **Small pre-launch imbalance:** `free_delivery` had `+1.05 pp` higher pre-launch conversion (`p = 0.0017`, mostly Bengaluru `+1.94 pp`, `p = 0.0008`). Check showed zero correlation with night orders (`r = 0.0023`), so it does not explain the lift or profit loss.
-- **Short horizon & seasonality:** The 8-week test ran Oct–Nov (incl. festive weeks) and cannot measure 6–12 month retention.
-- **Model & margin assumptions:** Profit assumes **22% of refunded GMV** is lost from margin, fixed step-function store/rider costs, and no household spillover between accounts (SUTVA).
+### Key Risks
+- **Daytime spillover from pausing:** Pausing night delivery in Gurugram and Hyderabad might affect daytime orders or brand trust in those cities.
+- **Price-switch churn:** Users who saw Rs. 0 for 8 weeks may order less at first when moved to Rs. 25.
+- **Short window & seasonality:** The 8-week test ran Oct–Nov and cannot measure long-term retention.
+- **Small baseline imbalance:** `free_delivery` had slightly higher pre-launch conversion (`+1.05 pp`, `p = 0.0017`), though it barely correlates with night orders (`r = 0.0023`).
+- **Margin assumptions:** Assumes 22% of refunded GMV is lost from margin, flat store/rider costs, and no household account sharing.
 
 ---
 
