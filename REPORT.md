@@ -1,8 +1,8 @@
 # Zippto Night Owl — Final Analysis Report
 
-**Dataset:** 16 weeks (`3 August – 22 November 2026 IST`; night delivery launched Week 9 on `28 September 2026 IST`)  
+**GitHub repository:** https://github.com/professormoney12345-create/zippto-night-owl  
 **Live dashboard (M5):** https://zippto-night-owl-klclptdiovsfoe95eljrrp.streamlit.app/  
-**Public GitHub repo:** https://github.com/professormoney12345-create/zippto-night-owl  
+**Dataset:** 16 weeks (`3 August – 22 November 2026 IST`; night delivery launched Week 9 on `28 September 2026 IST`)  
 
 ---
 
@@ -27,7 +27,7 @@ Free delivery gave a **temporary rise in orders**, and it **does not prove a las
    Over 8 weeks, free delivery lifted night orders by **+14.85%** (`p = 1.66 × 10⁻¹⁰`), **mainly from existing night buyers** ordering more often. Conversion barely moved (`+0.35 pp`, `p = 0.377`), though a non-significant result does not prove zero effect. Giving up Rs. 25/order lost **Rs. 12.73 more per user** on night profit than charging Rs. 25 (`−Rs. 23.36` vs. `−Rs. 10.62`, `p = 7.3 × 10⁻⁵⁴`). The lift fell from **+36.57% (Week 9)** to **−0.03% (Week 16, `p = 0.994`)**.
 
 2. **Fixed store rent causes the night loss — not order economics.**  
-   Every night order makes **+Rs. 59.13** before store rent when the user pays Rs. 25 (**+Rs. 45.87** blended). Fixed rent (**Rs. 2,300/store/night**, **Rs. 70.23/order**) pulls overall night margin to **−Rs. 24.36/order** (**−Rs. 714,893** over 8 weeks). At Rs. 25/order, a store needs **about 39 orders per night** to break even.
+   On average, a night order makes **+Rs. 59.13** before store rent when the user pays Rs. 25 (**+Rs. 45.87** blended). Fixed rent (**Rs. 2,300/store/night**, **Rs. 70.23/order**) pulls overall night margin to **−Rs. 24.36/order** (**−Rs. 714,893** over 8 weeks). At Rs. 25/order, a store needs **about 39 orders per night** to break even.
 
 3. **City projections at Rs. 25 show where nights work.**  
    *(8-week projections scaling the control group to 100% of users.)*
@@ -104,6 +104,31 @@ Full report: [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) · Code: [unit_economics.py]
 | **Mumbai** | 8,973 | 40.06 | +45.08 | 57.42 | **−12.34** | −110,717.87 | 51.02 | 39.01 |
 | **Bengaluru** | 10,070 | 44.96 | +46.47 | 51.16 | **−4.69** | −47,252.86 | 49.49 | 39.10 |
 
+### Margin by City & Hour Band — Night vs. Day (since launch, all values Rs./order except Orders & Total CM)
+
+| City | Day / Night | Hour band | Orders | GMV | Disc. | Goods Margin | Fee | Net Rev. | 22% Ref. | Rider | Pack. | Var. CM | Store Cost | **CM / order** | **Total CM (Rs.)** |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Bengaluru | Night | 00-03 Night | 10,070 | 477.32 | 10.74 | 102.65 | 11.75 | 114.39 | 2.92 | 58.00 | 7.00 | +46.47 | 51.16 | **−4.69** | −47,252.86 |
+| Bengaluru | Day | 06-11 Morning | 10,267 | 573.55 | 11.27 | 123.70 | 15.00 | 138.70 | 2.35 | 34.00 | 7.00 | +95.35 | 0.00 | **+95.35** | +978,988.09 |
+| Bengaluru | Day | 12-17 Afternoon | 16,608 | 579.72 | 11.86 | 124.93 | 15.00 | 139.93 | 2.20 | 34.00 | 7.00 | +96.73 | 0.00 | **+96.73** | +1,606,409.68 |
+| Bengaluru | Day | 18-21 Evening | 16,847 | 570.90 | 11.71 | 123.02 | 15.00 | 138.02 | 2.38 | 34.00 | 7.00 | +94.65 | 0.00 | **+94.65** | +1,594,515.58 |
+| Bengaluru | Day | 22-23 Late Eve | 4,957 | 570.44 | 12.02 | 122.85 | 15.00 | 137.85 | 2.37 | 42.00 | 7.00 | +86.48 | 0.00 | **+86.48** | +428,684.62 |
+| Gurugram | Night | 00-03 Night | 5,239 | 471.39 | 10.92 | 101.30 | 11.38 | 112.68 | 2.83 | 58.00 | 7.00 | +44.85 | 98.34 | **−53.49** | −280,221.90 |
+| Gurugram | Day | 06-11 Morning | 5,413 | 575.99 | 11.79 | 124.12 | 15.00 | 139.12 | 2.49 | 34.00 | 7.00 | +95.64 | 0.00 | **+95.64** | +517,693.12 |
+| Gurugram | Day | 12-17 Afternoon | 8,958 | 579.61 | 12.07 | 124.86 | 15.00 | 139.86 | 2.36 | 34.00 | 7.00 | +96.49 | 0.00 | **+96.49** | +864,395.82 |
+| Gurugram | Day | 18-21 Evening | 8,788 | 576.74 | 11.98 | 124.25 | 15.00 | 139.25 | 2.14 | 34.00 | 7.00 | +96.11 | 0.00 | **+96.11** | +844,615.46 |
+| Gurugram | Day | 22-23 Late Eve | 2,611 | 575.90 | 11.07 | 124.26 | 15.00 | 139.26 | 2.02 | 42.00 | 7.00 | +88.24 | 0.00 | **+88.24** | +230,394.94 |
+| Hyderabad | Night | 00-03 Night | 5,061 | 478.21 | 11.08 | 102.77 | 11.89 | 114.65 | 2.53 | 58.00 | 7.00 | +47.12 | 101.80 | **−54.67** | −276,700.42 |
+| Hyderabad | Day | 06-11 Morning | 5,523 | 570.68 | 11.85 | 122.94 | 15.00 | 137.94 | 2.48 | 34.00 | 7.00 | +94.46 | 0.00 | **+94.46** | +521,705.36 |
+| Hyderabad | Day | 12-17 Afternoon | 8,818 | 574.43 | 11.50 | 123.84 | 15.00 | 138.84 | 2.06 | 34.00 | 7.00 | +95.78 | 0.00 | **+95.78** | +844,630.50 |
+| Hyderabad | Day | 18-21 Evening | 8,684 | 576.82 | 12.10 | 124.24 | 15.00 | 139.24 | 2.24 | 34.00 | 7.00 | +96.00 | 0.00 | **+96.00** | +833,629.09 |
+| Hyderabad | Day | 22-23 Late Eve | 2,556 | 581.59 | 11.73 | 125.37 | 15.00 | 140.37 | 2.20 | 42.00 | 7.00 | +89.17 | 0.00 | **+89.17** | +227,911.49 |
+| Mumbai | Night | 00-03 Night | 8,973 | 472.94 | 10.77 | 101.68 | 11.33 | 113.01 | 2.93 | 58.00 | 7.00 | +45.08 | 57.42 | **−12.34** | −110,717.87 |
+| Mumbai | Day | 06-11 Morning | 9,342 | 573.71 | 11.81 | 123.62 | 15.00 | 138.62 | 2.25 | 34.00 | 7.00 | +95.36 | 0.00 | **+95.36** | +890,890.31 |
+| Mumbai | Day | 12-17 Afternoon | 15,250 | 574.81 | 11.49 | 123.93 | 15.00 | 138.93 | 2.41 | 34.00 | 7.00 | +95.51 | 0.00 | **+95.51** | +1,456,581.49 |
+| Mumbai | Day | 18-21 Evening | 15,229 | 575.53 | 11.58 | 124.07 | 15.00 | 139.07 | 2.18 | 34.00 | 7.00 | +95.89 | 0.00 | **+95.89** | +1,460,325.06 |
+| Mumbai | Day | 22-23 Late Eve | 4,532 | 577.30 | 11.82 | 124.41 | 15.00 | 139.41 | 2.56 | 42.00 | 7.00 | +87.84 | 0.00 | **+87.84** | +398,110.94 |
+
 **Day (+Rs. 94.88) → Night (−Rs. 24.36) bridge (−Rs. 119.25/order):** Fixed night store cost **−Rs. 70.23** (58.9%) · Rider cost **−Rs. 23.19** (19.4%) · Lower AOV net of discount **−Rs. 21.85** (18.3%) · Blended fee drop from free delivery **−Rs. 3.42** (2.9%; Rs. 393,850 waived vs. Rs. 25 on all night orders) · Higher refund loss **−Rs. 0.55** (0.5%).
 
 ---
@@ -126,6 +151,306 @@ Full file with multi-CTE SQL: [ANSWERS.md](ANSWERS.md) · Executable SQL: [queri
 | **Q10** | Duplicate order rows removed *(raw)* | **3,702** | `SELECT COUNT(*)-COUNT(DISTINCT (order_id, status)) FROM read_csv('data/raw/orders.csv', ...);` |
 | **Q11** | Raw rows with UTC timestamps *(raw)* | **102,224** (`30.04%`) | `SELECT COUNT(*) FILTER (WHERE RIGHT(created_at,1)='Z') FROM read_csv('data/raw/orders.csv', ...);` |
 | **Q12** | Experiment night orders/user & % lift | **FD:** `0.746706` (`15,754/21,098`) · **Ctrl:** `0.650129` (`13,589/20,902`) · **+14.85%** | `LEFT JOIN` from all 42,000 assigned users in `experiment_assignment.csv` to night orders (`queries.sql`, **Q12**). |
+
+### Full Runnable DuckDB SQL for All 12 Questions (copied verbatim from `queries.sql`)
+
+```sql
+-- Zippto Night Owl — 12 Business Questions (DuckDB SQL)
+--
+-- Definitions (from data/raw/questions.md):
+--   Night        = orders placed 00:00 to 04:00 IST (hour_ist < 4). Everything else is day.
+--   Since launch = orders placed on or after 2026-09-28 00:00 IST (weeks 9-16; ends 2026-11-22).
+--   Cleaned data = data/clean/orders_clean.parquet (delivered orders only, IST timestamps,
+--                  deduplicated, test orders removed, refunds linked via order_id).
+--   Raw data     = data/raw/orders.csv (used directly for Q10 and Q11).
+--
+-- Cost & margin assumptions:
+--   Net revenue        = 0.22 * (gmv - discount) + delivery_fee
+--   Refund margin loss = 0.22 * refund_amount  [USER ASSUMPTION]
+--   Rider cost         = cost_rider_by_hour.csv joined on IST order hour
+--   Packaging cost     = Rs. 7.00 per order
+--   Night store cost   = Rs. 2,300.00 per night-enabled store per night since launch
+--                        (includes store-nights with zero orders)
+
+-- === Q01: Delivered orders after cleaning (all 16 weeks) ===
+SELECT
+    COUNT(*) AS delivered_orders
+FROM read_parquet('data/clean/orders_clean.parquet');
+
+-- === Q02: Net GMV (GMV minus refunds) by city since launch, ranked ===
+SELECT
+    ROW_NUMBER() OVER (ORDER BY SUM(gmv - refund_amount) DESC) AS rank,
+    city,
+    COUNT(*) AS delivered_orders,
+    ROUND(SUM(gmv), 2) AS gmv_inr,
+    ROUND(SUM(refund_amount), 2) AS refunds_inr,
+    ROUND(SUM(gmv - refund_amount), 2) AS net_gmv_inr
+FROM read_parquet('data/clean/orders_clean.parquet')
+WHERE since_launch = TRUE
+GROUP BY city
+ORDER BY rank;
+
+-- === Q03: Share of orders since launch that are night orders (%) ===
+SELECT
+    COUNT(*) AS total_orders_since_launch,
+    COUNT(*) FILTER (WHERE is_night) AS night_orders,
+    COUNT(*) FILTER (WHERE NOT is_night) AS day_orders,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE is_night) / COUNT(*), 2) AS night_share_pct
+FROM read_parquet('data/clean/orders_clean.parquet')
+WHERE since_launch = TRUE;
+
+-- === Q04: Average order value (GMV) of night and day orders since launch ===
+SELECT
+    day_part,
+    COUNT(*) AS orders,
+    ROUND(SUM(gmv), 2) AS total_gmv_inr,
+    ROUND(AVG(gmv), 2) AS aov_gmv_inr
+FROM read_parquet('data/clean/orders_clean.parquet')
+WHERE since_launch = TRUE
+GROUP BY day_part
+ORDER BY day_part DESC;
+
+-- === Q05: On-time % (delivered within promised minutes) for night and day since launch ===
+SELECT
+    day_part,
+    COUNT(*) AS orders,
+    COUNT(*) FILTER (WHERE delivered_minutes <= promised_minutes) AS on_time_orders,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE delivered_minutes <= promised_minutes) / COUNT(*), 2) AS on_time_pct
+FROM read_parquet('data/clean/orders_clean.parquet')
+WHERE since_launch = TRUE
+GROUP BY day_part
+ORDER BY day_part DESC;
+
+-- === Q06: Contribution margin per order for night and day since launch ===
+WITH launch_nights AS (
+    SELECT d::DATE AS night_date
+    FROM generate_series(DATE '2026-09-28', DATE '2026-11-22', INTERVAL 1 DAY) AS t(d)
+),
+night_store_nights AS (
+    SELECT
+        COUNT(DISTINCT s.store_id) AS night_stores,
+        COUNT(DISTINCT n.night_date) AS total_nights,
+        COUNT(*) AS store_nights,
+        COUNT(*) * 2300.0 AS total_night_store_cost_inr
+    FROM read_csv_auto('data/raw/stores.csv') s
+    CROSS JOIN launch_nights n
+    WHERE s.night_enabled = TRUE
+),
+order_costs AS (
+    SELECT
+        o.day_part,
+        COUNT(*) AS orders,
+        SUM(0.22 * (o.gmv - o.discount) + o.delivery_fee) AS net_revenue_inr,
+        SUM(0.22 * o.refund_amount) AS refund_margin_loss_inr,
+        SUM(r.rider_cost_per_order) AS rider_cost_inr,
+        SUM(7.0) AS packaging_cost_inr
+    FROM read_parquet('data/clean/orders_clean.parquet') o
+    JOIN read_csv_auto('data/raw/cost_rider_by_hour.csv') r
+      ON o.hour_ist = r.hour
+    WHERE o.since_launch = TRUE
+    GROUP BY o.day_part
+)
+SELECT
+    oc.day_part,
+    oc.orders,
+    ROUND(oc.net_revenue_inr, 2) AS net_revenue_inr,
+    ROUND(oc.refund_margin_loss_inr, 2) AS refund_margin_loss_inr,
+    ROUND(oc.rider_cost_inr, 2) AS rider_cost_inr,
+    ROUND(oc.packaging_cost_inr, 2) AS packaging_cost_inr,
+    CASE
+        WHEN oc.day_part = 'night' THEN nsn.total_night_store_cost_inr
+        ELSE 0.0
+    END AS store_cost_inr,
+    CASE
+        WHEN oc.day_part = 'night' THEN nsn.night_stores
+        ELSE 0
+    END AS night_stores_counted,
+    CASE
+        WHEN oc.day_part = 'night' THEN nsn.total_nights
+        ELSE 0
+    END AS nights_counted,
+    CASE
+        WHEN oc.day_part = 'night' THEN nsn.store_nights
+        ELSE 0
+    END AS store_nights_counted,
+    ROUND(
+        oc.net_revenue_inr
+        - oc.refund_margin_loss_inr
+        - oc.rider_cost_inr
+        - oc.packaging_cost_inr
+        - CASE WHEN oc.day_part = 'night' THEN nsn.total_night_store_cost_inr ELSE 0.0 END,
+        2
+    ) AS total_cm_inr,
+    ROUND(
+        (
+            oc.net_revenue_inr
+            - oc.refund_margin_loss_inr
+            - oc.rider_cost_inr
+            - oc.packaging_cost_inr
+            - CASE WHEN oc.day_part = 'night' THEN nsn.total_night_store_cost_inr ELSE 0.0 END
+        ) / oc.orders,
+        2
+    ) AS cm_per_order_inr
+FROM order_costs oc
+CROSS JOIN night_store_nights nsn
+ORDER BY oc.day_part DESC;
+
+-- === Q07: City with the most negative contribution margin per night order ===
+WITH launch_nights AS (
+    SELECT d::DATE AS night_date
+    FROM generate_series(DATE '2026-09-28', DATE '2026-11-22', INTERVAL 1 DAY) AS t(d)
+),
+city_store_costs AS (
+    SELECT
+        s.city,
+        COUNT(DISTINCT s.store_id) AS night_stores,
+        COUNT(DISTINCT n.night_date) AS total_nights,
+        COUNT(*) AS store_nights,
+        COUNT(*) * 2300.0 AS store_cost_inr
+    FROM read_csv_auto('data/raw/stores.csv') s
+    CROSS JOIN launch_nights n
+    WHERE s.night_enabled = TRUE
+    GROUP BY s.city
+),
+city_order_costs AS (
+    SELECT
+        o.city,
+        COUNT(*) AS night_orders,
+        SUM(0.22 * (o.gmv - o.discount) + o.delivery_fee) AS net_revenue_inr,
+        SUM(0.22 * o.refund_amount) AS refund_margin_loss_inr,
+        SUM(r.rider_cost_per_order) AS rider_cost_inr,
+        SUM(7.0) AS packaging_cost_inr
+    FROM read_parquet('data/clean/orders_clean.parquet') o
+    JOIN read_csv_auto('data/raw/cost_rider_by_hour.csv') r
+      ON o.hour_ist = r.hour
+    WHERE o.since_launch = TRUE AND o.is_night = TRUE
+    GROUP BY o.city
+)
+SELECT
+    coc.city,
+    coc.night_orders,
+    csc.night_stores,
+    csc.total_nights,
+    csc.store_nights,
+    ROUND(coc.net_revenue_inr, 2) AS net_revenue_inr,
+    ROUND(coc.refund_margin_loss_inr, 2) AS refund_margin_loss_inr,
+    ROUND(coc.rider_cost_inr, 2) AS rider_cost_inr,
+    ROUND(coc.packaging_cost_inr, 2) AS packaging_cost_inr,
+    ROUND(csc.store_cost_inr, 2) AS store_cost_inr,
+    ROUND(
+        coc.net_revenue_inr
+        - coc.refund_margin_loss_inr
+        - coc.rider_cost_inr
+        - coc.packaging_cost_inr
+        - csc.store_cost_inr,
+        2
+    ) AS total_night_cm_inr,
+    ROUND(
+        (
+            coc.net_revenue_inr
+            - coc.refund_margin_loss_inr
+            - coc.rider_cost_inr
+            - coc.packaging_cost_inr
+            - csc.store_cost_inr
+        ) / coc.night_orders,
+        2
+    ) AS night_cm_per_order_inr
+FROM city_order_costs coc
+JOIN city_store_costs csc
+  ON coc.city = csc.city
+ORDER BY night_cm_per_order_inr ASC;
+
+-- === Q08: Night repeat rate (% of night customers with 2+ night orders since launch) ===
+WITH customer_night_orders AS (
+    SELECT
+        customer_id,
+        COUNT(*) AS night_orders
+    FROM read_parquet('data/clean/orders_clean.parquet')
+    WHERE since_launch = TRUE AND is_night = TRUE
+    GROUP BY customer_id
+)
+SELECT
+    COUNT(*) AS night_customers,
+    COUNT(*) FILTER (WHERE night_orders >= 2) AS repeat_night_customers,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE night_orders >= 2) / COUNT(*), 2) AS night_repeat_rate_pct
+FROM customer_night_orders;
+
+-- === Q09: Refund rate (refunded GMV as % of GMV) for night and day since launch ===
+SELECT
+    day_part,
+    COUNT(*) AS orders,
+    COUNT(*) FILTER (WHERE is_refunded) AS refunded_orders,
+    ROUND(SUM(gmv), 2) AS gmv_inr,
+    ROUND(SUM(refund_amount), 2) AS refunded_gmv_inr,
+    ROUND(100.0 * SUM(refund_amount) / SUM(gmv), 2) AS refund_rate_pct
+FROM read_parquet('data/clean/orders_clean.parquet')
+WHERE since_launch = TRUE
+GROUP BY day_part
+ORDER BY day_part DESC;
+
+-- === Q10: Duplicate order rows removed (computed directly from raw orders.csv) ===
+SELECT
+    COUNT(*) AS raw_rows,
+    COUNT(DISTINCT (order_id, status)) AS unique_order_status_pairs,
+    COUNT(*) - COUNT(DISTINCT (order_id, status)) AS duplicate_rows_removed
+FROM read_csv(
+    'data/raw/orders.csv',
+    header = TRUE,
+    types = {'order_id': 'VARCHAR', 'status': 'VARCHAR'}
+);
+
+-- === Q11: Raw rows with timestamps stamped in UTC (ending in 'Z') ===
+SELECT
+    COUNT(*) AS raw_rows,
+    COUNT(*) FILTER (WHERE RIGHT(created_at, 1) = 'Z') AS raw_utc_rows,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE RIGHT(created_at, 1) = 'Z') / COUNT(*), 2) AS raw_utc_share_pct
+FROM read_csv(
+    'data/raw/orders.csv',
+    header = TRUE,
+    types = {'created_at': 'VARCHAR'}
+);
+
+-- === Q12: Experiment night orders per assigned user and % lift since launch ===
+WITH user_night_orders AS (
+    SELECT
+        customer_id,
+        COUNT(*) AS night_orders
+    FROM read_parquet('data/clean/orders_clean.parquet')
+    WHERE since_launch = TRUE AND is_night = TRUE
+    GROUP BY customer_id
+),
+group_stats AS (
+    SELECT
+        e.experiment_group,
+        COUNT(*) AS assigned_users,
+        COALESCE(SUM(u.night_orders), 0)::BIGINT AS night_orders,
+        COALESCE(SUM(u.night_orders), 0)::DOUBLE / COUNT(*) AS night_orders_per_user
+    FROM read_csv_auto('data/raw/experiment_assignment.csv') e
+    LEFT JOIN user_night_orders u
+      ON e.customer_id = u.customer_id
+    GROUP BY e.experiment_group
+),
+pivoted AS (
+    SELECT
+        MAX(CASE WHEN experiment_group = 'free_delivery' THEN assigned_users END) AS fd_users,
+        MAX(CASE WHEN experiment_group = 'free_delivery' THEN night_orders END) AS fd_orders,
+        MAX(CASE WHEN experiment_group = 'free_delivery' THEN night_orders_per_user END) AS fd_rate,
+        MAX(CASE WHEN experiment_group = 'control' THEN assigned_users END) AS ctrl_users,
+        MAX(CASE WHEN experiment_group = 'control' THEN night_orders END) AS ctrl_orders,
+        MAX(CASE WHEN experiment_group = 'control' THEN night_orders_per_user END) AS ctrl_rate
+    FROM group_stats
+)
+SELECT
+    fd_users AS free_delivery_users,
+    fd_orders AS free_delivery_night_orders,
+    ROUND(fd_rate, 6) AS free_delivery_orders_per_user,
+    ctrl_users AS control_users,
+    ctrl_orders AS control_night_orders,
+    ROUND(ctrl_rate, 6) AS control_orders_per_user,
+    ROUND(fd_rate - ctrl_rate, 6) AS absolute_lift_orders_per_user,
+    ROUND(100.0 * (fd_rate - ctrl_rate) / ctrl_rate, 2) AS lift_pct
+FROM pivoted;
+```
 
 ---
 
