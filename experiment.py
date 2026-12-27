@@ -150,7 +150,6 @@ def main() -> None:
             0.22 * (o.gmv - o.discount) + o.delivery_fee AS net_revenue,
             0.22 * o.refund_amount AS refund_margin_loss,
             (0.22 * (o.gmv - o.discount) + o.delivery_fee)
-                - (0.22 * o.refund_amount)
                 - r.rider_cost_per_order
                 - 7.0 AS var_cm
         FROM read_parquet('data/clean/orders_clean.parquet') o
@@ -564,12 +563,18 @@ def main() -> None:
         },
     }
 
-    # Check exact reconciliation of total night CM with Step 2/3
+    # Check exact reconciliation of total night CM with Step 2/3 (official formula)
+    q06_night_total = float(
+        [r for r in answers["questions"]["Q06"]["rows"] if r["day_part"] == "night"][0]["total_cm_inr"]
+    )
     total_reconciled_night_cm = (
         profit_summary["user_share_allocation"]["free_delivery"]["night_profit_total"]
         + profit_summary["user_share_allocation"]["control"]["night_profit_total"]
     )
-    assert abs(total_reconciled_night_cm - (-714893.05)) < 0.05, total_reconciled_night_cm
+    assert abs(total_reconciled_night_cm - q06_night_total) < 0.05, (
+        total_reconciled_night_cm,
+        q06_night_total,
+    )
 
     # 7. COUNTERFACTUAL: DOES NIGHT BREAK EVEN IF EVERYONE PAYS Rs. 25?
     # Scale control group up to 100% of users (overall and per city)

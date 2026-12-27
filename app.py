@@ -59,11 +59,10 @@ def load_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict, dict]:
         orders[col] = orders[col].astype("float64")
     orders["goods_margin"] = GROSS_MARGIN_RATE * (orders["gmv"] - orders["discount"])
     orders["net_revenue"] = orders["goods_margin"] + orders["delivery_fee"]
-    orders["refund_loss"] = GROSS_MARGIN_RATE * orders["refund_amount"]
     orders["packaging_cost"] = PACKAGING_COST_PER_ORDER
+    # Official cost_sheet.json formula: no refund deduction in main margin
     orders["var_cm"] = (
         orders["net_revenue"]
-        - orders["refund_loss"]
         - orders["rider_cost"]
         - orders["packaging_cost"]
     )
@@ -181,7 +180,7 @@ def main() -> None:
     st.title("🦉 Zippto Night Owl — Analytics Dashboard")
     st.caption(
         "Midnight-to-4 AM delivery evaluation (16 weeks: 3 Aug – 22 Nov 2026 IST; launched Week 9 on 28 Sep 2026). "
-        "Margin includes user assumption: **−22% of refunded GMV**."
+        "Uses the **official `cost_sheet.json` margin formula** (no refund deduction; 22% refund deduction kept only as a sensitivity check)."
     )
 
     # Sidebar filters
@@ -295,19 +294,21 @@ def main() -> None:
     elif is_all_16w_unfiltered:
         st.success("Unfiltered **All 16 weeks** view — **316,981** delivered orders matches `ANSWERS.md` Q01.")
 
-    # KPI Row (6 mandatory metrics)
-    k1, k2, k3, k4, k5, k6 = st.columns(6)
-    k1.metric("Orders", f"{n_orders:,}", f"{filt['customer_num'].nunique():,} customers")
-    k2.metric("Gross GMV", f"₹{total_gmv / 1e6:,.2f}M", f"Net: ₹{net_gmv / 1e6:,.2f}M")
-    k3.metric("AOV (GMV)", fmt_inr(aov), f"Refund: {refund_rate:.2f}%")
-    k4.metric(
+    # KPI Rows (2 rows of 3 so values never truncate with '...' on Streamlit Cloud)
+    r1c1, r1c2, r1c3 = st.columns(3)
+    r1c1.metric("Orders", f"{n_orders:,}", f"{filt['customer_num'].nunique():,} customers")
+    r1c2.metric("Gross GMV", f"₹{total_gmv / 1e6:,.2f}M", f"Net: ₹{net_gmv / 1e6:,.2f}M")
+    r1c3.metric("AOV (GMV)", fmt_inr(aov), f"Refund: {refund_rate:.2f}%")
+
+    r2c1, r2c2, r2c3 = st.columns(3)
+    r2c1.metric(
         "CM / Order",
         fmt_inr_signed(cm_per_order),
         f"Total: {fmt_inr_signed(total_cm, 0)}",
         delta_color="normal",
     )
-    k5.metric("Repeat Rate", f"{rep_pct:.2f}%", "2+ orders in filter")
-    k6.metric("On-Time %", f"{on_time_pct:.2f}%", f"Avg: {avg_deliv_min:.2f} min")
+    r2c2.metric("Repeat Rate", f"{rep_pct:.2f}%", "2+ orders in filter")
+    r2c3.metric("On-Time %", f"{on_time_pct:.2f}%", f"Avg: {avg_deliv_min:.2f} min")
 
     # Transparent store-cost allocation banner
     if alloc["nights_count"] > 0 and alloc["night_store_count"] > 0:
@@ -347,26 +348,24 @@ def main() -> None:
             disc_o = float(filt["discount"].mean())
             gm_o = float(filt["goods_margin"].mean())
             fee_o = float(filt["delivery_fee"].mean())
-            ref_o = float(filt["refund_loss"].mean())
             rider_o = float(filt["rider_cost"].mean())
             pkg_o = float(filt["packaging_cost"].mean())
             store_o = store_cost_per_order
-            cm_o = gm_o + fee_o - ref_o - rider_o - pkg_o - store_o
+            cm_o = gm_o + fee_o - rider_o - pkg_o - store_o
 
             wf_labels = [
                 "22% Goods<br>Margin",
                 "+ Delivery<br>Fee",
                 "Net<br>Revenue",
-                "− 22%<br>Refund Loss",
                 "− Rider<br>Cost",
                 "− Packaging",
                 "− Night<br>Store Cost",
                 "CM /<br>Order",
             ]
-            wf_values = [gm_o, fee_o, 0, -ref_o, -rider_o, -pkg_o, -store_o, 0]
+            wf_values = [gm_o, fee_o, 0, -rider_o, -pkg_o, -store_o, 0]
             wf_measures = [
                 "relative", "relative", "total",
-                "relative", "relative", "relative", "relative", "total",
+                "relative", "relative", "relative", "total",
             ]
             fig_wf = go.Figure(
                 go.Waterfall(
@@ -378,7 +377,6 @@ def main() -> None:
                         f"+₹{gm_o:.2f}",
                         f"+₹{fee_o:.2f}",
                         f"₹{gm_o + fee_o:.2f}",
-                        f"−₹{ref_o:.2f}",
                         f"−₹{rider_o:.2f}",
                         f"−₹{pkg_o:.2f}",
                         f"−₹{store_o:.2f}",
@@ -630,6 +628,7 @@ def main() -> None:
         nov = experiment["novelty_tests"]
         prof = experiment["profit_per_assigned_user"]
 
+        blr_cf = [r for r in experiment["counterfactual_all_rs25"] if r["scope"] == "Bengaluru"][0]
         e1, e2, e3, e4 = st.columns(4)
         e1.metric(
             "Overall Night Order Lift",
@@ -649,8 +648,8 @@ def main() -> None:
         )
         e4.metric(
             "Bengaluru @ ₹25 Fee",
-            "+₹46,640",
-            "42.64 vs 39.10 needed/store-night",
+            fmt_inr_signed(blr_cf["proj_profit_all_rs25_inr"], 0),
+            f"{blr_cf['proj_opsn_all_rs25']:.2f} vs {blr_cf['be_orders_per_store_night_rs25']:.2f} needed/store-night",
         )
 
         wk_df = pd.DataFrame(experiment["weekly_novelty"])

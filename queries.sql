@@ -7,13 +7,14 @@
 --                  deduplicated, test orders removed, refunds linked via order_id).
 --   Raw data     = data/raw/orders.csv (used directly for Q10 and Q11).
 --
--- Cost & margin assumptions:
---   Net revenue        = 0.22 * (gmv - discount) + delivery_fee
---   Refund margin loss = 0.22 * refund_amount  [USER ASSUMPTION]
---   Rider cost         = cost_rider_by_hour.csv joined on IST order hour
---   Packaging cost     = Rs. 7.00 per order
---   Night store cost   = Rs. 2,300.00 per night-enabled store per night since launch
---                        (includes store-nights with zero orders)
+-- Cost & margin assumptions (official formula from data/raw/cost_sheet.json):
+--   Net revenue      = 0.22 * (gmv - discount) + delivery_fee
+--   Refund deduction = NONE in official main formula (22% * refund_amount kept only
+--                      as a sensitivity check in run_queries.py / ANSWERS.md)
+--   Rider cost       = cost_rider_by_hour.csv joined on IST order hour
+--   Packaging cost   = Rs. 7.00 per order
+--   Night store cost = Rs. 2,300.00 per night-enabled store per night since launch
+--                      (includes store-nights with zero orders)
 
 -- === Q01: Delivered orders after cleaning (all 16 weeks) ===
 SELECT
@@ -84,7 +85,6 @@ order_costs AS (
         o.day_part,
         COUNT(*) AS orders,
         SUM(0.22 * (o.gmv - o.discount) + o.delivery_fee) AS net_revenue_inr,
-        SUM(0.22 * o.refund_amount) AS refund_margin_loss_inr,
         SUM(r.rider_cost_per_order) AS rider_cost_inr,
         SUM(7.0) AS packaging_cost_inr
     FROM read_parquet('data/clean/orders_clean.parquet') o
@@ -97,7 +97,6 @@ SELECT
     oc.day_part,
     oc.orders,
     ROUND(oc.net_revenue_inr, 2) AS net_revenue_inr,
-    ROUND(oc.refund_margin_loss_inr, 2) AS refund_margin_loss_inr,
     ROUND(oc.rider_cost_inr, 2) AS rider_cost_inr,
     ROUND(oc.packaging_cost_inr, 2) AS packaging_cost_inr,
     CASE
@@ -118,7 +117,6 @@ SELECT
     END AS store_nights_counted,
     ROUND(
         oc.net_revenue_inr
-        - oc.refund_margin_loss_inr
         - oc.rider_cost_inr
         - oc.packaging_cost_inr
         - CASE WHEN oc.day_part = 'night' THEN nsn.total_night_store_cost_inr ELSE 0.0 END,
@@ -127,7 +125,6 @@ SELECT
     ROUND(
         (
             oc.net_revenue_inr
-            - oc.refund_margin_loss_inr
             - oc.rider_cost_inr
             - oc.packaging_cost_inr
             - CASE WHEN oc.day_part = 'night' THEN nsn.total_night_store_cost_inr ELSE 0.0 END
@@ -160,7 +157,6 @@ city_order_costs AS (
         o.city,
         COUNT(*) AS night_orders,
         SUM(0.22 * (o.gmv - o.discount) + o.delivery_fee) AS net_revenue_inr,
-        SUM(0.22 * o.refund_amount) AS refund_margin_loss_inr,
         SUM(r.rider_cost_per_order) AS rider_cost_inr,
         SUM(7.0) AS packaging_cost_inr
     FROM read_parquet('data/clean/orders_clean.parquet') o
@@ -176,13 +172,11 @@ SELECT
     csc.total_nights,
     csc.store_nights,
     ROUND(coc.net_revenue_inr, 2) AS net_revenue_inr,
-    ROUND(coc.refund_margin_loss_inr, 2) AS refund_margin_loss_inr,
     ROUND(coc.rider_cost_inr, 2) AS rider_cost_inr,
     ROUND(coc.packaging_cost_inr, 2) AS packaging_cost_inr,
     ROUND(csc.store_cost_inr, 2) AS store_cost_inr,
     ROUND(
         coc.net_revenue_inr
-        - coc.refund_margin_loss_inr
         - coc.rider_cost_inr
         - coc.packaging_cost_inr
         - csc.store_cost_inr,
@@ -191,7 +185,6 @@ SELECT
     ROUND(
         (
             coc.net_revenue_inr
-            - coc.refund_margin_loss_inr
             - coc.rider_cost_inr
             - coc.packaging_cost_inr
             - csc.store_cost_inr

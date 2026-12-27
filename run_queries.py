@@ -92,7 +92,7 @@ def main() -> None:
     print("\n=== CHECK: Store-nights since launch ===")
     print(sn_df.to_string(index=False))
 
-    # Extra check 2: Sensitivity on Q06 & Q07 WITHOUT subtracting 22% of refund_amount
+    # Extra check 2: Sensitivity on Q06 & Q07 WITH 22% refund_amount deduction
     sensitivity_q06_sql = """
     WITH launch_nights AS (
         SELECT d::DATE AS night_date
@@ -120,17 +120,17 @@ def main() -> None:
     )
     SELECT
         oc.day_part,
-        ROUND((oc.net_revenue_inr - oc.refund_margin_loss_inr - oc.rider_cost_inr - oc.packaging_cost_inr
-               - CASE WHEN oc.day_part = 'night' THEN nsc.store_cost_inr ELSE 0.0 END) / oc.orders, 2) AS cm_per_order_with_refund_adj,
         ROUND((oc.net_revenue_inr - oc.rider_cost_inr - oc.packaging_cost_inr
-               - CASE WHEN oc.day_part = 'night' THEN nsc.store_cost_inr ELSE 0.0 END) / oc.orders, 2) AS cm_per_order_without_refund_adj,
+               - CASE WHEN oc.day_part = 'night' THEN nsc.store_cost_inr ELSE 0.0 END) / oc.orders, 2) AS cm_per_order_official,
+        ROUND((oc.net_revenue_inr - oc.refund_margin_loss_inr - oc.rider_cost_inr - oc.packaging_cost_inr
+               - CASE WHEN oc.day_part = 'night' THEN nsc.store_cost_inr ELSE 0.0 END) / oc.orders, 2) AS cm_per_order_with_refund_sens,
         ROUND(oc.refund_margin_loss_inr / oc.orders, 2) AS refund_adj_per_order_inr
     FROM order_costs oc
     CROSS JOIN night_store_cost nsc
     ORDER BY oc.day_part DESC
     """
     sens_q06_df = con.execute(sensitivity_q06_sql).fetchdf()
-    print("\n=== SENSITIVITY: Q06 with vs without 22% refund margin deduction ===")
+    print("\n=== SENSITIVITY: Q06 official (no refund ded.) vs with 22% refund deduction ===")
     print(sens_q06_df.to_string(index=False))
 
     sensitivity_q07_sql = """
@@ -161,15 +161,15 @@ def main() -> None:
     )
     SELECT
         co.city,
-        ROUND((co.net_revenue_inr - co.refund_margin_loss_inr - co.rider_cost_inr - co.packaging_cost_inr - csc.store_cost_inr) / co.night_orders, 2) AS cm_with_refund_adj,
-        ROUND((co.net_revenue_inr - co.rider_cost_inr - co.packaging_cost_inr - csc.store_cost_inr) / co.night_orders, 2) AS cm_without_refund_adj,
+        ROUND((co.net_revenue_inr - co.rider_cost_inr - co.packaging_cost_inr - csc.store_cost_inr) / co.night_orders, 2) AS cm_official,
+        ROUND((co.net_revenue_inr - co.refund_margin_loss_inr - co.rider_cost_inr - co.packaging_cost_inr - csc.store_cost_inr) / co.night_orders, 2) AS cm_with_refund_sens,
         ROUND(co.refund_margin_loss_inr / co.night_orders, 2) AS refund_adj_per_order_inr
     FROM city_orders co
     JOIN city_store_costs csc ON co.city = csc.city
-    ORDER BY cm_with_refund_adj ASC
+    ORDER BY cm_official ASC
     """
     sens_q07_df = con.execute(sensitivity_q07_sql).fetchdf()
-    print("\n=== SENSITIVITY: Q07 with vs without 22% refund margin deduction ===")
+    print("\n=== SENSITIVITY: Q07 official (no refund ded.) vs with 22% refund deduction ===")
     print(sens_q07_df.to_string(index=False))
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)

@@ -81,3 +81,14 @@ Honest log of where AI helped, how I verified its work, and real mistakes or edg
 
 ### Real issue caught and fixed
 - A pre-push scan found **0 passwords, API keys, emails, or phone numbers**, **but** caught **18 local Windows paths** (`file:///c:/Users/...`) inside `ANSWERS.md` (8), `DATA_QUALITY.md` (3), `EXPERIMENT.md` (2), and `UNIT_ECONOMICS.md` (5). Replaced all 18 with clean relative links so no local username/folder path is leaked and every link works on GitHub.
+
+## Final Audit Revision — Switched Main Margin Formula to Official `cost_sheet.json`
+
+### Real mistake / discrepancy caught
+- Earlier in Steps 2–6, we used a custom assumption subtracting **`22% × refund_amount`** from contribution margin as the *main* formula. During the final read-only audit against `data/raw/cost_sheet.json`, we confirmed the official formula is literally: **`Net revenue = 22% of (GMV − discount) + delivery fee`** with **no refund deduction** (only rider cost, packaging cost, and night store cost are subtracted).
+- **Fix:** Switched the main formula across `queries.sql`, `run_queries.py`, `unit_economics.py`, `experiment.py`, `app.py`, `ANSWERS.md`, `UNIT_ECONOMICS.md`, `EXPERIMENT.md`, `README.md`, and `REPORT.md` to the official `cost_sheet.json` formula, keeping `−22% × refund_amount` strictly as a **sensitivity check**. Re-ran the full pipeline and reconciled all outputs.
+- **Additional audit fixes applied at the same time:**
+  - Changed dashboard KPIs in `app.py` from 1 row of 6 columns (which truncated visually with `...` on Streamlit Cloud) to **2 rows of 3 columns**, made the Tab 3 Bengaluru card dynamic, and confirmed `Q07` formats with `₹` via `fmt_inr_signed`.
+  - Replaced `"faded to zero"` in `REPORT.md` with `"no significant lift by Week 16 (−0.03%, 95% CI −7.5% to +7.4%)"`.
+  - Added a footnote explaining why the 4 city-level all-Rs.-25 projections sum to `−Rs. 368,029` rather than the pooled all-city projection `−Rs. 368,266` (`Rs. 237` difference from city-specific vs. pooled control scaling factors).
+  - Added the direct CloudFront dataset download URL to `README.md`.

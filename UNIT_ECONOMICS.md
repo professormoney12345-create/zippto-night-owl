@@ -4,18 +4,19 @@ All numbers below come directly from [unit_economics.py](unit_economics.py) (sav
 
 **Period covered:** Since launch (`2026-09-28 00:00 IST` through `2026-11-22 23:59 IST`, Weeks 9–16 = **56 nights**).
 
-**Same margin formula as Step 2:**
+**Official `cost_sheet.json` margin formula (no refund deduction):**
 - `Goods margin = 22% × (GMV − discount)`
 - `Net revenue = Goods margin + delivery fee`
-- `Variable CM = Net revenue − 22% × refund_amount (user assumption) − rider cost (by IST hour) − Rs. 7.00 packaging`
+- `Variable CM = Net revenue − rider cost (by IST hour) − Rs. 7.00 packaging`
 - `Contribution margin (CM) = Variable CM − night store cost (Rs. 2,300 per night-enabled store per night, incl. zero-order nights)`
+- *Sensitivity note:* Subtracting `22% × refund_amount` lowers night CM by Rs. 2.84/order (`−Rs. 21.52 → −Rs. 24.36`) and day CM by Rs. 2.29/order (`+Rs. 97.17 → +Rs. 94.88`).
 
 ## Executive takeaway (plain English)
 
-- **Are night orders margin-positive *before* fixed store costs?** **Yes.** Every night order makes **+Rs. 45.87** on average (+Rs. 59.13 for control users paying Rs. 25, +Rs. 34.43 for free-delivery users paying Rs. 0).
-- **Are night orders margin-positive *after* fixed store costs?** **No.** Fixed night store cost (`16 stores × 56 nights × Rs. 2,300 = Rs. 2,060,800`, or **Rs. 70.23 per night order**) pushes overall night CM to **−Rs. 24.36 per order** (**−Rs. 714,893.05 total** over 8 weeks).
-- **Why do some cities look much worse?** Variable CM per night order is nearly identical across all 4 cities (**Rs. 44.85 to Rs. 47.12**). The giant loss gap is almost purely **order volume per store-night**: Bengaluru (`44.96` orders/store-night) and Mumbai (`40.06`) are close to breaking even, while Hyderabad (`22.59`) and Gurugram (`23.39`) sit below half of break-even.
-- **Delivery promise note:** Night orders have a **15-minute promise**; day orders have a **10-minute promise**. Even though night has a higher on-time % (**80.31%** vs. **66.58%**), night deliveries actually take **3.39 minutes longer on average** (**12.51 min** vs. **9.12 min**).
+- **Are night orders margin-positive *before* fixed store costs?** **Yes.** On average, a night order makes **+Rs. 48.71** blended (**+Rs. 61.99** with Rs. 25 fee; **+Rs. 37.26** with free delivery).
+- **Are night orders margin-positive *after* fixed store costs?** **No.** Fixed night store cost (`16 stores × 56 nights × Rs. 2,300 = Rs. 2,060,800`, or **Rs. 70.23 per night order**) pushes overall night CM to **−Rs. 21.52 per order** (**−Rs. 631,513.43 total** over 8 weeks).
+- **Why do some cities look much worse?** Variable CM per night order is nearly identical across all 4 cities (**Rs. 47.68 to Rs. 49.65**). The giant loss gap is almost purely **order volume per store-night**: Bengaluru (`44.96` actual) and Mumbai (`40.06` actual) are close to breaking even, while Hyderabad (`22.59`) and Gurugram (`23.39`) sit below half of blended break-even.
+- **Delivery promise note:** Night orders have a **15-minute promise**; day orders have a **10-minute promise**. Night's higher on-time % (**80.31%** vs. **66.58%**) hides that night deliveries take **3.39 minutes longer on average** (**12.51 min** vs. **9.12 min**).
 
 ---
 
@@ -30,20 +31,16 @@ All numbers below come directly from [unit_economics.py](unit_economics.py) (sav
 | Goods margin (22%) | +Rs. 102.13 | +Rs. 123.99 | −Rs. 21.85 |
 | Plus: Delivery fee (actual blended) | +Rs. 11.58 | +Rs. 15.00 | −Rs. 3.42 |
 | **= Net revenue** | **Rs. 113.71** | **Rs. 138.99** | −Rs. 25.27 |
-| Less: 22% refund loss *(user assumption)* | −Rs. 2.84 | −Rs. 2.29 | −Rs. 0.55 |
 | Less: Rider cost (by IST hour) | −Rs. 58.00 | −Rs. 34.81 | −Rs. 23.19 |
 | Less: Packaging cost | −Rs. 7.00 | −Rs. 7.00 | Rs. 0.00 |
-| **= Variable CM (before store cost)** | **+Rs. 45.87** | **+Rs. 94.88** | −Rs. 49.01 |
+| **= Variable CM (before store cost)** | **+Rs. 48.71** | **+Rs. 97.17** | −Rs. 48.46 |
 | Less: Fixed night store cost (`896 × Rs. 2,300`) | −Rs. 70.23 | Rs. 0.00 | −Rs. 70.23 |
-| **= Contribution Margin (CM) / order** | **−Rs. 24.36** | **+Rs. 94.88** | **−Rs. 119.25** |
-| **Total CM (8 weeks)** | **−Rs. 714,893.05** | **+Rs. 13,699,481.55** | — |
-| Avg. promised minutes | 15.00 min | 10.00 min | +5.00 min |
-| Avg. delivered minutes | 12.51 min | 9.12 min | +3.39 min |
+| **= Contribution Margin (CM) / order** | **−Rs. 21.52** | **+Rs. 97.17** | **−Rs. 118.70** |
+| **Total CM (8 weeks)** | **−Rs. 631,513.43** | **+Rs. 14,030,313.76** | — |
+| Avg. promised / delivered minutes | 15.00 / 12.51 | 10.00 / 9.12 | +5.00 / +3.39 |
 | On-time % | 80.31% | 66.58% | +13.73 pp |
-| Refund rate (% of GMV) | 2.72% | 1.81% | +0.91 pp |
+| Refund rate (% of GMV, *info only*) | 2.72% | 1.81% | +0.91 pp |
 | Promo usage % | 18.12% (`NIGHT15`) | 17.89% (`SAVE15`) | +0.23 pp |
-
-*(Minor Rs. 0.01 differences between column subtractions and totals are from rounding each line to 2 decimals; exact unrounded gap is −Rs. 119.25.)*
 
 ---
 
@@ -51,70 +48,79 @@ All numbers below come directly from [unit_economics.py](unit_economics.py) (sav
 
 *Note: `04–05 IST` has **0 orders** (Zippto is closed during those two hours).*
 
-| Hour band | Orders | Share | GMV | Disc. | Goods Margin | Fee | Net Rev. | 22% Refund | Rider | Pack. | Var. CM | Store Cost | **CM / order** | **Total CM (Rs.)** | Avg. Min | On-time % | Refund % |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **00–03 Night** *(15m promise)* | 29,343 | 16.89% | 475.08 | 10.84 | 102.13 | 11.58 | 113.71 | 2.84 | 58.00 | 7.00 | +45.87 | 70.23 | **−24.36** | **−714,893.05** | 12.51 | 80.31% | 2.72% |
-| **06–11 Morning** *(10m)* | 30,545 | 17.58% | 573.51 | 11.63 | 123.61 | 15.00 | 138.61 | 2.37 | 34.00 | 7.00 | +95.25 | 0.00 | **+95.25** | **+2,909,276.88** | 9.12 | 66.46% | 1.88% |
-| **12–17 Afternoon** *(10m)* | 49,634 | 28.57% | 577.25 | 11.72 | 124.42 | 15.00 | 139.42 | 2.27 | 34.00 | 7.00 | +96.14 | 0.00 | **+96.14** | **+4,772,017.49** | 9.10 | 66.91% | 1.79% |
-| **18–21 Evening** *(10m)* | 49,548 | 28.52% | 574.40 | 11.78 | 123.77 | 15.00 | 138.77 | 2.25 | 34.00 | 7.00 | +95.53 | 0.00 | **+95.53** | **+4,733,085.19** | 9.15 | 66.11% | 1.78% |
-| **22–23 Late Eve** *(10m)* | 14,656 | 8.44% | 575.48 | 11.74 | 124.02 | 15.00 | 139.02 | 2.34 | 42.00 | 7.00 | +87.68 | 0.00 | **+87.68** | **+1,285,102.00** | 9.09 | 67.34% | 1.85% |
-
-*Notice:* Every daytime band earns **+Rs. 87.68 to +Rs. 96.14/order** (late evening drops by Rs. 8 purely because rider pay rises from Rs. 34 to Rs. 42 at 22:00). Night is the **only** money-losing band.
+| Hour band | Orders | Share | GMV | Disc. | Goods Margin | Fee | Net Rev. | Rider | Pack. | Var. CM | Store Cost | **CM / order** | **Total CM (Rs.)** | Avg. Min | On-time % | Refund % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **00-03 Night** | 29,343 | 16.89% | 475.08 | 10.84 | 102.13 | 11.58 | 113.71 | 58.00 | 7.00 | +48.71 | 70.23 | **−21.52** | **−631,513.43** | 12.51 | 80.31% | 2.72% |
+| **06-11 Morning** | 30,545 | 17.58% | 573.51 | 11.63 | 123.61 | 15.00 | 138.61 | 34.00 | 7.00 | +97.61 | 0.00 | **+97.61** | **+2,981,613.32** | 9.12 | 66.46% | 1.88% |
+| **12-17 Afternoon** | 49,634 | 28.57% | 577.25 | 11.72 | 124.42 | 15.00 | 139.42 | 34.00 | 7.00 | +98.42 | 0.00 | **+98.42** | **+4,884,796.40** | 9.10 | 66.91% | 1.79% |
+| **18-21 Evening** | 49,548 | 28.52% | 574.40 | 11.78 | 123.77 | 15.00 | 138.77 | 34.00 | 7.00 | +97.77 | 0.00 | **+97.77** | **+4,844,531.53** | 9.15 | 66.11% | 1.78% |
+| **22-23 Late Eve** | 14,656 | 8.44% | 575.48 | 11.74 | 124.02 | 15.00 | 139.02 | 42.00 | 7.00 | +90.02 | 0.00 | **+90.02** | **+1,319,372.51** | 9.09 | 67.34% | 1.85% |
 
 ---
 
-## 3. Contribution Margin by City (Night vs. Day, and Hour Band)
+## 3. Contribution Margin by City (Day/Night & Hour Band)
 
 ### City × Day / Night (all values Rs./order unless noted)
 
-| City | Part | Orders | GMV | Disc. | Goods Margin | Fee | Net Rev. | 22% Refund | Rider | Pack. | Var. CM | Store Cost | **CM / order** | **Total CM (Rs.)** | Avg. Min | On-time % | Refund % |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Hyderabad | night | 5,061 | 478.21 | 11.08 | 102.77 | 11.89 | 114.65 | 2.53 | 58.00 | 7.00 | +47.12 | 101.80 | **−54.67** | −276,700.42 | 12.51 | 80.08% | 2.40% |
-| Gurugram | night | 5,239 | 471.39 | 10.92 | 101.30 | 11.38 | 112.68 | 2.83 | 58.00 | 7.00 | +44.85 | 98.34 | **−53.49** | −280,221.90 | 12.56 | 79.92% | 2.73% |
-| Mumbai | night | 8,973 | 472.94 | 10.77 | 101.68 | 11.33 | 113.01 | 2.93 | 58.00 | 7.00 | +45.08 | 57.42 | **−12.34** | −110,717.87 | 12.50 | 80.73% | 2.82% |
-| Bengaluru | night | 10,070 | 477.32 | 10.74 | 102.65 | 11.75 | 114.39 | 2.92 | 58.00 | 7.00 | +46.47 | 51.16 | **−4.69** | −47,252.86 | 12.51 | 80.26% | 2.78% |
-| Bengaluru | day | 48,679 | 574.42 | 11.70 | 123.80 | 15.00 | 138.80 | 2.31 | 34.81 | 7.00 | +94.67 | 0.00 | **+94.67** | +4,608,597.97 | 9.14 | 66.46% | 1.83% |
-| Mumbai | day | 44,353 | 575.08 | 11.62 | 123.96 | 15.00 | 138.96 | 2.31 | 34.82 | 7.00 | +94.83 | 0.00 | **+94.83** | +4,205,907.81 | 9.10 | 66.81% | 1.83% |
-| Hyderabad | day | 25,581 | 575.15 | 11.80 | 123.94 | 15.00 | 138.94 | 2.23 | 34.80 | 7.00 | +94.91 | 0.00 | **+94.91** | +2,427,876.44 | 9.10 | 66.81% | 1.76% |
-| Gurugram | day | 25,770 | 577.50 | 11.88 | 124.44 | 15.00 | 139.44 | 2.28 | 34.81 | 7.00 | +95.35 | 0.00 | **+95.35** | +2,457,099.34 | 9.15 | 66.20% | 1.79% |
+| City | Part | Orders | GMV | Disc. | Goods Margin | Fee | Net Rev. | Rider | Pack. | Var. CM | Store Cost | **CM / order** | **Total CM (Rs.)** | Avg. Min | On-time % | Refund % |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hyderabad | night | 5,061 | 478.21 | 11.08 | 102.77 | 11.89 | 114.65 | 58.00 | 7.00 | +49.65 | 101.80 | **−52.14** | −263,896.17 | 12.51 | 80.08% | 2.40% |
+| Gurugram | night | 5,239 | 471.39 | 10.92 | 101.30 | 11.38 | 112.68 | 58.00 | 7.00 | +47.68 | 98.34 | **−50.65** | −265,379.95 | 12.56 | 79.92% | 2.73% |
+| Mumbai | night | 8,973 | 472.94 | 10.77 | 101.68 | 11.33 | 113.01 | 58.00 | 7.00 | +48.01 | 57.42 | **−9.41** | −84,421.58 | 12.50 | 80.73% | 2.82% |
+| Bengaluru | night | 10,070 | 477.32 | 10.74 | 102.65 | 11.75 | 114.39 | 58.00 | 7.00 | +49.39 | 51.16 | **−1.77** | −17,815.72 | 12.51 | 80.26% | 2.78% |
+| Bengaluru | day | 48,679 | 574.42 | 11.70 | 123.80 | 15.00 | 138.80 | 34.81 | 7.00 | +96.98 | 0.00 | **+96.98** | +4,721,095.36 | 9.14 | 66.46% | 1.83% |
+| Mumbai | day | 44,353 | 575.08 | 11.62 | 123.96 | 15.00 | 138.96 | 34.82 | 7.00 | +97.14 | 0.00 | **+97.14** | +4,308,567.26 | 9.10 | 66.81% | 1.83% |
+| Hyderabad | day | 25,581 | 575.15 | 11.80 | 123.94 | 15.00 | 138.94 | 34.80 | 7.00 | +97.14 | 0.00 | **+97.14** | +2,484,849.01 | 9.10 | 66.81% | 1.76% |
+| Gurugram | day | 25,770 | 577.50 | 11.88 | 124.44 | 15.00 | 139.44 | 34.81 | 7.00 | +97.63 | 0.00 | **+97.63** | +2,515,802.12 | 9.15 | 66.20% | 1.79% |
 
-### City × Hour Band — CM per Order (Rs.)
+### City × Hour Band (all values Rs./order except Orders & Total CM)
 
-| City | 00–03 Night | 06–11 Morning | 12–17 Afternoon | 18–21 Evening | 22–23 Late Eve |
-|---|---:|---:|---:|---:|---:|
-| **Bengaluru** | −4.69 | +95.35 | +96.73 | +94.65 | +86.48 |
-| **Mumbai** | −12.34 | +95.36 | +95.51 | +95.89 | +87.84 |
-| **Gurugram** | −53.49 | +95.64 | +96.49 | +96.11 | +88.24 |
-| **Hyderabad** | −54.67 | +94.46 | +95.78 | +96.00 | +89.17 |
-
-*(Full step-by-step columns for all 20 city × hour-band rows are saved in [unit_economics.json](data/clean/unit_economics.json).)*
+| City | Day/Night | Hour band | Orders | GMV | Disc. | Goods Margin | Fee | Net Rev. | Rider | Pack. | Var. CM | Store Cost | **CM / order** | **Total CM (Rs.)** |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Bengaluru | Night | 00-03 Night | 10,070 | 477.32 | 10.74 | 102.65 | 11.75 | 114.39 | 58.00 | 7.00 | +49.39 | 51.16 | **−1.77** | −17,815.72 |
+| Bengaluru | Day | 06-11 Morning | 10,267 | 573.55 | 11.27 | 123.70 | 15.00 | 138.70 | 34.00 | 7.00 | +97.70 | 0.00 | **+97.70** | +1,003,099.57 |
+| Bengaluru | Day | 12-17 Afternoon | 16,608 | 579.72 | 11.86 | 124.93 | 15.00 | 139.93 | 34.00 | 7.00 | +98.93 | 0.00 | **+98.93** | +1,643,018.93 |
+| Bengaluru | Day | 18-21 Evening | 16,847 | 570.90 | 11.71 | 123.02 | 15.00 | 138.02 | 34.00 | 7.00 | +97.02 | 0.00 | **+97.02** | +1,634,536.59 |
+| Bengaluru | Day | 22-23 Late Eve | 4,957 | 570.44 | 12.02 | 122.85 | 15.00 | 137.85 | 42.00 | 7.00 | +88.85 | 0.00 | **+88.85** | +440,440.26 |
+| Gurugram | Night | 00-03 Night | 5,239 | 471.39 | 10.92 | 101.30 | 11.38 | 112.68 | 58.00 | 7.00 | +47.68 | 98.34 | **−50.65** | −265,379.95 |
+| Gurugram | Day | 06-11 Morning | 5,413 | 575.99 | 11.79 | 124.12 | 15.00 | 139.12 | 34.00 | 7.00 | +98.12 | 0.00 | **+98.12** | +531,149.24 |
+| Gurugram | Day | 12-17 Afternoon | 8,958 | 579.61 | 12.07 | 124.86 | 15.00 | 139.86 | 34.00 | 7.00 | +98.86 | 0.00 | **+98.86** | +885,580.60 |
+| Gurugram | Day | 18-21 Evening | 8,788 | 576.74 | 11.98 | 124.25 | 15.00 | 139.25 | 34.00 | 7.00 | +98.25 | 0.00 | **+98.25** | +863,396.05 |
+| Gurugram | Day | 22-23 Late Eve | 2,611 | 575.90 | 11.07 | 124.26 | 15.00 | 139.26 | 42.00 | 7.00 | +90.26 | 0.00 | **+90.26** | +235,676.23 |
+| Hyderabad | Night | 00-03 Night | 5,061 | 478.21 | 11.08 | 102.77 | 11.89 | 114.65 | 58.00 | 7.00 | +49.65 | 101.80 | **−52.14** | −263,896.17 |
+| Hyderabad | Day | 06-11 Morning | 5,523 | 570.68 | 11.85 | 122.94 | 15.00 | 137.94 | 34.00 | 7.00 | +96.94 | 0.00 | **+96.94** | +535,413.98 |
+| Hyderabad | Day | 12-17 Afternoon | 8,818 | 574.43 | 11.50 | 123.84 | 15.00 | 138.84 | 34.00 | 7.00 | +97.84 | 0.00 | **+97.84** | +862,791.32 |
+| Hyderabad | Day | 18-21 Evening | 8,684 | 576.82 | 12.10 | 124.24 | 15.00 | 139.24 | 34.00 | 7.00 | +98.24 | 0.00 | **+98.24** | +853,104.08 |
+| Hyderabad | Day | 22-23 Late Eve | 2,556 | 581.59 | 11.73 | 125.37 | 15.00 | 140.37 | 42.00 | 7.00 | +91.37 | 0.00 | **+91.37** | +233,539.62 |
+| Mumbai | Night | 00-03 Night | 8,973 | 472.94 | 10.77 | 101.68 | 11.33 | 113.01 | 58.00 | 7.00 | +48.01 | 57.42 | **−9.41** | −84,421.58 |
+| Mumbai | Day | 06-11 Morning | 9,342 | 573.71 | 11.81 | 123.62 | 15.00 | 138.62 | 34.00 | 7.00 | +97.62 | 0.00 | **+97.62** | +911,950.52 |
+| Mumbai | Day | 12-17 Afternoon | 15,250 | 574.81 | 11.49 | 123.93 | 15.00 | 138.93 | 34.00 | 7.00 | +97.93 | 0.00 | **+97.93** | +1,493,405.55 |
+| Mumbai | Day | 18-21 Evening | 15,229 | 575.53 | 11.58 | 124.07 | 15.00 | 139.07 | 34.00 | 7.00 | +98.07 | 0.00 | **+98.07** | +1,493,494.80 |
+| Mumbai | Day | 22-23 Late Eve | 4,532 | 577.30 | 11.82 | 124.41 | 15.00 | 139.41 | 42.00 | 7.00 | +90.41 | 0.00 | **+90.41** | +409,716.40 |
 
 ---
 
 ## 4. Why Night Loses Money (Day → Night Bridge)
 
-Going from **Day CM (+Rs. 94.88/order)** to **Night CM (−Rs. 24.36/order)** is a drop of **−Rs. 119.25 per order**. Here is every single driver, ranked biggest to smallest:
+Going from **Day CM (+Rs. 97.17)** to **Night CM (−Rs. 21.52)** is a drop of **−Rs. 118.70 per order**:
 
 | Driver | Impact vs. Day (Rs./order) | Share of gap | Plain-English explanation |
 |---|---:|---:|---|
-| **1. Fixed night store cost** | **−Rs. 70.23** | **58.9%** | `Rs. 2,300/store/night` spread over only `32.75` orders/store-night (`Rs. 2,060,800` total). Almost **Rs. 100/order** in Hyderabad & Gurugram! |
-| **2. Higher rider cost** | **−Rs. 23.19** | **19.4%** | Night riders cost **Rs. 58.00/order** vs. **Rs. 34.81/order** during the day (`Rs. 34` from 06–21, `Rs. 42` from 22–23). |
-| **3. Lower order value (net of discount)** | **−Rs. 21.85** | **18.3%** | Night baskets are **Rs. 100.22 smaller** (Rs. 475.08 vs. Rs. 575.30), costing **−Rs. 22.05** in 22% goods margin (slightly offset by **+Rs. 0.20** from smaller average discounts). |
-| **4. Free delivery (blended fee drop)** | **−Rs. 3.42** | **2.9%** | Night *list* fee is Rs. 25 (higher than day's Rs. 15!), **but** half of users got free delivery (`Rs. 0`), pulling the blended fee down to **Rs. 11.58**. Across `15,754` free-delivery orders, Zippto waived **Rs. 393,850** (`Rs. 13.42/night order` vs. charging all night orders Rs. 25). |
-| **5. Higher refund rate** | **−Rs. 0.55** | **0.5%** | Night refund rate is **2.72%** vs. **1.81%** day (+0.91 pp), adding only Rs. 0.55/order in 22% lost margin. Real issue, tiny share of the cash gap. |
-| **6. Packaging** | **Rs. 0.00** | **0.0%** | Flat Rs. 7.00 both day and night. |
-| **Total Day → Night gap** | **−Rs. 119.25** | **100.0%** | Sum of rounded lines = −Rs. 119.24 (Rs. 0.01 rounding). |
+| **1. Fixed night store cost** | **−Rs. 70.23** | **59.2%** | `Rs. 2,300/store/night` spread over only `32.75` orders/store-night (`Rs. 2,060,800` total). |
+| **2. Higher rider cost** | **−Rs. 23.19** | **19.5%** | Night riders cost **Rs. 58.00/order** vs. **Rs. 34.81/order** during the day. |
+| **3. Lower order value (net of discount)** | **−Rs. 21.85** | **18.4%** | Night baskets are **Rs. 100.22 smaller** (−Rs. 22.05 in 22% margin, offset by +Rs. 0.20 lower avg. discount). |
+| **4. Free delivery (blended fee drop)** | **−Rs. 3.42** | **2.9%** | Blended night fee is **Rs. 11.58** vs. day's **Rs. 15.00** (Rs. 393,850 waived vs. charging Rs. 25 on all night orders). |
+| **5. Packaging** | **Rs. 0.00** | **0.0%** | Flat Rs. 7.00 both day and night. |
+| **Total Day → Night gap** | **−Rs. 118.70** | **100.0%** | *(Note: refunds are tracked operationally at 2.72% night vs. 1.81% day; sensitivity with −22% refund deduction adds −Rs. 0.55 to the gap.)* |
 
 ### Free delivery vs. Rs. 25 fee at night (same 56 nights)
 
-| Experiment group | Night orders | AOV (GMV) | Delivery fee | Net rev./order | Var. CM/order | Total Var. CM (Rs.) | Avg. min | On-time % | Refund % |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Free delivery (`Rs. 0`)** | 15,754 | Rs. 475.54 | Rs. 0.00 | Rs. 102.26 | **+Rs. 34.43** | Rs. 542,388.66 | 12.51 | 80.36% | 2.70% |
-| **Control (`Rs. 25`)** | 13,589 | Rs. 474.54 | Rs. 25.00 | Rs. 126.99 | **+Rs. 59.13** | Rs. 803,518.29 | 12.52 | 80.26% | 2.73% |
+| Experiment group | Night orders | AOV (GMV) | Delivery fee | Net rev./order | Var. CM/order | Total Var. CM (Rs.) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Free delivery (`Rs. 0`)** | 15,754 | Rs. 475.54 | Rs. 0.00 | Rs. 102.26 | **+Rs. 37.26** | 586,968.58 |
+| **Control (`Rs. 25`)** | 13,589 | Rs. 474.54 | Rs. 25.00 | Rs. 126.99 | **+Rs. 61.99** | 842,317.99 |
 
-**Wait — look at those two columns together!** Free delivery generated **+2,165 more orders** (+14.85% per assigned user), **but** it made **Rs. 261,129.63 LESS total variable contribution margin** (`Rs. 542k` vs. `Rs. 804k`) because giving up Rs. 25 per order crushed variable CM by **41.8%** (`+Rs. 59.13 → +Rs. 34.43`). We will test statistical significance and novelty effects formally in Step 4!
-
-*Note on promo codes:* `NIGHT15` is used on **18.12%** of night orders (avg. discount Rs. 59.82 on orders where used) vs. `SAVE15` on **17.89%** of day orders (avg. discount Rs. 65.54). Average discount across *all* orders is actually slightly *lower* at night (Rs. 10.84 vs. Rs. 11.73), so promos are **not** what makes night worse than day.
+Free delivery drove **+2,165 more orders**, **but** generated **Rs. 255,349.41 LESS total variable CM** because waiving Rs. 25 cut variable CM per order by **39.89%** (`+Rs. 61.99 → +Rs. 37.26`).
 
 ---
 
@@ -124,34 +130,23 @@ Going from **Day CM (+Rs. 94.88/order)** to **Night CM (−Rs. 24.36/order)** is
 
 | Scope | Actual orders / store-night | Blended Var. CM | **Break-even (blended)** | **% of BE** | Break-even at **Rs. 25 fee** (control) | Break-even at **Rs. 0 fee** (free deliv.) |
 |---|---:|---:|---:|---:|---:|---:|
-| **All 4 cities (16 stores)** | **32.75** | Rs. 45.87 | **50.14** | **65.3%** | **38.90** *(Var. CM Rs. 59.13)* | **66.80** *(Var. CM Rs. 34.43)* |
-| **Bengaluru (4 stores)** | **44.96** | Rs. 46.47 | **49.49** | **90.8%** | **39.10** *(Var. CM Rs. 58.82)* | **64.74** *(Var. CM Rs. 35.53)* |
-| **Mumbai (4 stores)** | **40.06** | Rs. 45.08 | **51.02** | **78.5%** | **39.01** *(Var. CM Rs. 58.96)* | **68.51** *(Var. CM Rs. 33.57)* |
-| **Hyderabad (4 stores)** | **22.59** | Rs. 47.12 | **48.81** | **46.3%** | **37.64** *(Var. CM Rs. 61.10)* | **66.74** *(Var. CM Rs. 34.46)* |
-| **Gurugram (4 stores)** | **23.39** | Rs. 44.85 | **51.28** | **45.6%** | **39.62** *(Var. CM Rs. 58.06)* | **68.01** *(Var. CM Rs. 33.82)* |
+| **All 4 cities (16 stores)** | **32.75** | Rs. 48.71 | **47.22** | **69.4%** | **37.11** *(Var. CM Rs. 61.99)* | **61.73** *(Var. CM Rs. 37.26)* |
+| **Bengaluru (4 stores)** | **44.96** | Rs. 49.39 | **46.57** | **96.5%** | **37.20** *(Var. CM Rs. 61.83)* | **59.94** *(Var. CM Rs. 38.37)* |
+| **Mumbai (4 stores)** | **40.06** | Rs. 48.01 | **47.91** | **83.6%** | **37.14** *(Var. CM Rs. 61.93)* | **63.07** *(Var. CM Rs. 36.47)* |
+| **Hyderabad (4 stores)** | **22.59** | Rs. 49.65 | **46.32** | **48.8%** | **36.35** *(Var. CM Rs. 63.28)* | **61.65** *(Var. CM Rs. 37.31)* |
+| **Gurugram (4 stores)** | **23.39** | Rs. 47.68 | **48.23** | **48.5%** | **37.66** *(Var. CM Rs. 61.08)* | **63.03** *(Var. CM Rs. 36.49)* |
 
-**What this means (with an important warning):**
-1. At the **current blended mix**, *zero* cities break even — Bengaluru needs 4.53 more orders/store-night (`44.96` actual vs. `49.49` needed), Mumbai needs 10.96 more (`40.06` actual vs. `51.02` needed), Hyderabad needs 26.22 more (`22.59` actual vs. `48.81` needed), and Gurugram needs 27.89 more (`23.39` actual vs. `51.28` needed).
-2. At **Rs. 25 delivery fee economics** (break-even ~**38.90 orders/store-night** needed overall), blended actual volume in **Bengaluru (`44.96` actual vs. `39.10` needed)** and **Mumbai (`40.06` actual vs. `39.01` needed)** *appears* to be above break-even.
-   - **Important warning:** Those `44.96` and `40.06` numbers *include* extra orders driven by free delivery! When you remove free delivery, volume drops—we must check in **Step 4** whether control-group demand alone clears the Rs. 25-fee break-even in Bengaluru and Mumbai!
-3. **Individual store check:** Under the current blended mix, **all 16 night-enabled stores lose money**. Closest is `SBEN01` (Bengaluru: `46.21` actual vs. `48.77` needed, **−Rs. 2.61/order**); worst total cash loss is `SGUR00` (Gurugram: `22.66` actual orders/night, **−Rs. 70,872.59** over 8 weeks).
-4. **Weekly trend (Weeks 9–16):** Night volume **did not grow** toward break-even—it slipped from **35.23 orders/store-night** in Week 9 (`3,946` orders) to **31.59** in Week 16 (`3,538` orders). Store cost per order climbed from Rs. 65.28 to Rs. 72.81 as volume cooled.
+**What this means:**
+1. At the **current blended mix**, *zero* cities break even — Bengaluru needs **1.61** more orders/store-night (`44.96` actual vs. `46.57` needed), Mumbai needs **7.85** more (`40.06` actual vs. `47.91` needed), Hyderabad needs **23.73** more (`22.59` actual vs. `46.32` needed), and Gurugram needs **24.84** more (`23.39` actual vs. `48.23` needed).
+2. At **Rs. 25 delivery fee economics** (break-even ~**37.11 orders/store-night** needed overall), blended actual volume in **Bengaluru (`44.96` actual vs. `37.20` needed)** and **Mumbai (`40.06` actual vs. `37.14` needed)** sits above break-even — *warning:* those blended numbers include free-delivery lift; Step 4 tests control-group demand alone!
+3. **Individual store check:** **1 of 16 stores** is already profitable even under the current blended mix: **`SBEN01` (Bengaluru: `46.21` actual orders/night vs. `45.99` needed, `+Rs. 0.25/order`, `+Rs. 636.62` over 8 weeks)**. Worst single store by total cash loss is **`SHYD00` (Hyderabad: `22.50` actual orders/night, `−Rs. 67,813.49`)**.
+4. **Weekly trend (Weeks 9–16):** Night volume slipped from **35.23 orders/store-night** (Week 9) to **31.59** (Week 16), pushing store cost/order up from Rs. 65.28 to Rs. 72.81.
 
 ---
 
 ## 6. Reconciliation Check Against `ANSWERS.md`
 
 All automated assertions in [unit_economics.py](unit_economics.py) passed:
-
-| Check | `ANSWERS.md` (Step 2) | `UNIT_ECONOMICS.md` (Step 3) | Match? |
-|---|---:|---:|---|
-| Night orders since launch | 29,343 | 29,343 | Yes |
-| Day orders since launch | 144,383 | 144,383 | Yes |
-| Night CM / order | −Rs. 24.36 | −Rs. 24.36 | Yes |
-| Night total CM | −Rs. 714,893.05 | −Rs. 714,893.05 | Yes |
-| Day CM / order | +Rs. 94.88 | +Rs. 94.88 | Yes |
-| Day total CM | +Rs. 13,699,481.55 | +Rs. 13,699,481.55 | Yes |
-| Hyderabad night CM / order | −Rs. 54.67 | −Rs. 54.67 | Yes |
-| Gurugram night CM / order | −Rs. 53.49 | −Rs. 53.49 | Yes |
-| Mumbai night CM / order | −Rs. 12.34 | −Rs. 12.34 | Yes |
-| Bengaluru night CM / order | −Rs. 4.69 | −Rs. 4.69 | Yes |
+- Night orders `29,343` · Day orders `144,383`
+- Night CM/order **−Rs. 21.52** (−Rs. 631,513.43) · Day CM/order **+Rs. 97.17** (+Rs. 14,030,313.76)
+- Hyderabad **−Rs. 52.14** · Gurugram **−Rs. 50.65** · Mumbai **−Rs. 9.41** · Bengaluru **−Rs. 1.77**

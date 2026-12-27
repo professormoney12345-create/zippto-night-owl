@@ -64,7 +64,6 @@ def main() -> None:
             0.22 * o.refund_amount AS refund_margin_loss,
             7.0 AS packaging_cost,
             (0.22 * (o.gmv - o.discount) + o.delivery_fee)
-                - (0.22 * o.refund_amount)
                 - r.rider_cost_per_order
                 - 7.0 AS var_cm
         FROM read_parquet('data/clean/orders_clean.parquet') o
@@ -349,7 +348,6 @@ def main() -> None:
                 COUNT(*) AS orders,
                 AVG(goods_margin) AS gm,
                 AVG(delivery_fee) AS fee,
-                AVG(refund_margin_loss) AS ref_loss,
                 AVG(rider_cost_per_order) AS rider,
                 AVG(packaging_cost) AS pkg,
                 CASE WHEN day_part = 'night' THEN {total_store_cost} / COUNT(*) ELSE 0.0 END AS store
@@ -362,8 +360,6 @@ def main() -> None:
                 MAX(CASE WHEN day_part = 'night' THEN gm END) AS n_gm,
                 MAX(CASE WHEN day_part = 'day' THEN fee END) AS d_fee,
                 MAX(CASE WHEN day_part = 'night' THEN fee END) AS n_fee,
-                MAX(CASE WHEN day_part = 'day' THEN ref_loss END) AS d_ref,
-                MAX(CASE WHEN day_part = 'night' THEN ref_loss END) AS n_ref,
                 MAX(CASE WHEN day_part = 'day' THEN rider END) AS d_rider,
                 MAX(CASE WHEN day_part = 'night' THEN rider END) AS n_rider,
                 MAX(CASE WHEN day_part = 'day' THEN pkg END) AS d_pkg,
@@ -373,15 +369,14 @@ def main() -> None:
             FROM stats
         )
         SELECT
-            ROUND(d_gm + d_fee - d_ref - d_rider - d_pkg - d_store, 2) AS day_cm,
+            ROUND(d_gm + d_fee - d_rider - d_pkg - d_store, 2) AS day_cm,
             ROUND(n_gm - d_gm, 2) AS delta_goods_margin,
             ROUND(n_fee - d_fee, 2) AS delta_delivery_fee,
-            ROUND(-(n_ref - d_ref), 2) AS delta_refund_loss,
             ROUND(-(n_rider - d_rider), 2) AS delta_rider_cost,
             ROUND(-(n_pkg - d_pkg), 2) AS delta_packaging,
             ROUND(-(n_store - d_store), 2) AS delta_store_cost,
-            ROUND(n_gm + n_fee - n_ref - n_rider - n_pkg - n_store, 2) AS night_cm,
-            ROUND((n_gm + n_fee - n_ref - n_rider - n_pkg - n_store) - (d_gm + d_fee - d_ref - d_rider - d_pkg - d_store), 2) AS total_gap
+            ROUND(n_gm + n_fee - n_rider - n_pkg - n_store, 2) AS night_cm,
+            ROUND((n_gm + n_fee - n_rider - n_pkg - n_store) - (d_gm + d_fee - d_rider - d_pkg - d_store), 2) AS total_gap
         FROM p
         """
     ).fetchdf()

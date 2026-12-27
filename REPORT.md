@@ -3,6 +3,7 @@
 **GitHub repository:** https://github.com/professormoney12345-create/zippto-night-owl  
 **Live dashboard (M5):** https://zippto-night-owl-klclptdiovsfoe95eljrrp.streamlit.app/  
 **Dataset:** 16 weeks (`3 August – 22 November 2026 IST`; night delivery launched Week 9 on `28 September 2026 IST`)  
+**Formula:** Official `cost_sheet.json` margin formula (no refund deduction; 22% refund deduction shown only as a sensitivity check)  
 
 ---
 
@@ -14,39 +15,39 @@
 > **SUBJECT:** End Free Night Delivery; Keep Bengaluru, Trial Mumbai, Pause Gurugram & Hyderabad  
 
 ### Decision
-**Stop free night delivery and charge Rs. 25 per night order.** Keep night delivery in **Bengaluru**. Run a **4-week trial in Mumbai** at Rs. 25: **keep it only if it reaches about 39 orders per store per night, otherwise pause.** **Pause Gurugram and Hyderabad.**
+**Stop free night delivery and charge Rs. 25 per night order.** Keep night delivery in **Bengaluru**. Run a **4-week trial in Mumbai** at Rs. 25: **keep it only if it reaches about 37 orders per store per night, otherwise pause.** **Pause Gurugram and Hyderabad.**
 
-*All city profit figures below for "everyone pays Rs. 25" are **projections** from scaling the control group up to 100% of users — not guaranteed outcomes.*
+*All city profit figures below for "everyone pays Rs. 25" are **projections** from scaling the control group up to 100% of users — not guaranteed outcomes. Uses the official `cost_sheet.json` formula (no refund deduction).*
 
 ### Answer to the Growth Team
-Free delivery gave a **temporary rise in orders**, and it **does not prove a lasting habit**. The extra order lift was strong in Week 9, then faded to zero by Week 16. Meanwhile, daytime orders showed no statistically significant lift.
+Free delivery gave a **temporary rise in orders**, and it **does not prove a lasting habit**. The lift was strong in Week 9, then showed **no significant lift by Week 16 (−0.03%, 95% CI −7.5% to +7.4%)**. Daytime orders showed no statistically significant lift (`+0.95%`, `p = 0.275`).
 
 ### 3 Pieces of Evidence
 
-1. **Free delivery loses money and faded out.**  
-   Over 8 weeks, free delivery lifted night orders by **+14.85%** (`p = 1.66 × 10⁻¹⁰`), **mainly from existing night buyers** ordering more often. Conversion barely moved (`+0.35 pp`, `p = 0.377`), though a non-significant result does not prove zero effect. Giving up Rs. 25/order lost **Rs. 12.73 more per user** on night profit than charging Rs. 25 (`−Rs. 23.36` vs. `−Rs. 10.62`, `p = 7.3 × 10⁻⁵⁴`). The lift fell from **+36.57% (Week 9)** to **−0.03% (Week 16, `p = 0.994`)**.
+1. **Free delivery loses money and had no significant lift by Week 16.**  
+   Over 8 weeks, free delivery lifted night orders by **+14.85%** (`p = 1.66 × 10⁻¹⁰`), **mainly from existing night buyers** ordering more often. Conversion barely moved (`+0.35 pp`, `p = 0.377`), though a non-significant result does not prove zero effect. Waiving Rs. 25/order lost **Rs. 12.48 more per user** on night profit than charging Rs. 25 (`−Rs. 21.25` vs. `−Rs. 8.77`, `p = 5.5 × 10⁻⁴⁸`). The lift fell from **+36.57% (Week 9)** to **no significant lift by Week 16 (−0.03%, 95% CI −7.5% to +7.4%, `p = 0.994`)**.
 
 2. **Fixed store rent causes the night loss — not order economics.**  
-   On average, a night order makes **+Rs. 59.13** before store rent when the user pays Rs. 25 (**+Rs. 45.87** blended). Fixed rent (**Rs. 2,300/store/night**, **Rs. 70.23/order**) pulls overall night margin to **−Rs. 24.36/order** (**−Rs. 714,893** over 8 weeks). At Rs. 25/order, a store needs **about 39 orders per night** to break even.
+   On average, a night order makes **+Rs. 61.99** before store rent when the user pays Rs. 25 (**+Rs. 48.71** blended). Fixed rent (**Rs. 2,300/store/night**, **Rs. 70.23/order**) pulls overall night margin to **−Rs. 21.52/order** (**−Rs. 631,513** over 8 weeks). At Rs. 25/order, a store needs **about 37 orders per night** to break even.
 
 3. **City projections at Rs. 25 show where nights work.**  
    *(8-week projections scaling the control group to 100% of users.)*
 
    | City | Projected / store-night | Needed for BE | Projected 8-wk profit (Rs.) | Call |
    |---|---:|---:|---:|---|
-   | **Bengaluru** | **42.64** | 39.10 | **+46,640** | **Keep open** |
-   | **Mumbai** | **36.70** | 39.01 | **−30,530** | **4-wk trial** *(keep at ≥ ~39/night)* |
-   | **Hyderabad** | **21.47** | 37.64 | **−221,347** | **Pause** |
-   | **Gurugram** | **21.10** | 39.62 | **−240,784** | **Pause** |
+   | **Bengaluru** | **42.64** | 37.20 | **+75,430** | **Keep open** |
+   | **Mumbai** | **36.70** | 37.14 | **−6,086** | **4-wk trial** *(keep at ≥ ~37/night)* |
+   | **Hyderabad** | **21.47** | 36.35 | **−210,871** | **Pause** |
+   | **Gurugram** | **21.10** | 37.66 | **−226,502** | **Pause** |
 
-   Together, Gurugram and Hyderabad project **−Rs. 462,132** in losses over 8 weeks. Keeping Bengaluru and trialing Mumbai projects **+Rs. 16,110** — a **Rs. 731,003** improvement vs. the current **−Rs. 714,893** loss (and far better than all-free delivery, projected at **−Rs. 981,061**).
+   *Note:* The 4 city rows sum to **−Rs. 368,029**, while the pooled all-city projection is **−Rs. 368,266** (`Rs. 237` difference from city-specific vs. pooled control scaling factors). Together, Gurugram and Hyderabad project **−Rs. 437,373** in 8-week losses. Keeping Bengaluru and trialing Mumbai projects **+Rs. 69,344** — a **Rs. 700,858** improvement vs. the current **−Rs. 631,513** loss (and far better than all-free delivery, projected at **−Rs. 892,316**).
 
 ### Key Risks
 - **Daytime spillover from pausing:** Pausing night delivery in Gurugram and Hyderabad might affect daytime orders or brand trust in those cities.
 - **Price-switch churn:** Users who saw Rs. 0 for 8 weeks may order less at first when moved to Rs. 25.
 - **Short window & seasonality:** The 8-week test ran Oct–Nov and cannot measure long-term retention.
 - **Small baseline imbalance:** `free_delivery` had slightly higher pre-launch conversion (`+1.05 pp`, `p = 0.0017`), though it barely correlates with night orders (`r = 0.0023`).
-- **Margin assumptions:** Assumes 22% of refunded GMV is lost from margin, flat store/rider costs, and no household account sharing.
+- **Sensitivity & cost assumptions:** If 22% of refunded GMV were also deducted (sensitivity check), Bengaluru would still break even (`+Rs. 46,640`), Mumbai would widen to `−Rs. 30,530`, and the city calls would remain unchanged. Assumes flat store/rider costs and no household account sharing.
 
 ---
 
@@ -78,20 +79,21 @@ Full audit: [DATA_QUALITY.md](DATA_QUALITY.md) · Cleaning code: [clean.py](clea
 
 Full report: [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) · Code: [unit_economics.py](unit_economics.py) · Data: [unit_economics.json](data/clean/unit_economics.json)
 
-**Formula (same across Steps 2–6):**  
+**Official `cost_sheet.json` formula (same across Steps 2–6):**  
 `Net revenue = 22% × (GMV − discount) + delivery fee`  
-`Variable CM = Net revenue − 22% × refund_amount (user assumption) − rider cost (IST hour) − Rs. 7 packaging`  
-`Contribution margin (CM) = Variable CM − fixed night store cost (Rs. 2,300 × 16 stores × 56 nights = Rs. 2,060,800)`
+`Variable CM = Net revenue − rider cost (IST hour) − Rs. 7 packaging`  
+`Contribution margin (CM) = Variable CM − fixed night store cost (Rs. 2,300 × 16 stores × 56 nights = Rs. 2,060,800)`  
+*Sensitivity check:* Subtracting `22% × refund_amount` lowers night CM by Rs. 2.84/order (`−Rs. 21.52 → −Rs. 24.36`) and day CM by Rs. 2.29/order (`+Rs. 97.17 → +Rs. 94.88`).
 
 ### By hour band (since launch, all cities; `04–05 IST` closed = 0 orders)
 
-| Hour band | Orders | GMV | Disc. | Goods Margin | Fee | Net Rev. | 22% Ref. | Rider | Pack. | Var. CM | Store Cost | **CM / order** | **Total CM (Rs.)** | Avg. min | On-time % |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **00–03 Night** *(15m)* | 29,343 | 475.08 | 10.84 | 102.13 | 11.58 | 113.71 | 2.84 | 58.00 | 7.00 | +45.87 | 70.23 | **−24.36** | **−714,893.05** | 12.51 | 80.31% |
-| **06–11 Morning** *(10m)* | 30,545 | 573.51 | 11.63 | 123.61 | 15.00 | 138.61 | 2.37 | 34.00 | 7.00 | +95.25 | 0.00 | **+95.25** | **+2,909,276.88** | 9.12 | 66.46% |
-| **12–17 Afternoon** *(10m)* | 49,634 | 577.25 | 11.72 | 124.42 | 15.00 | 139.42 | 2.27 | 34.00 | 7.00 | +96.14 | 0.00 | **+96.14** | **+4,772,017.49** | 9.10 | 66.91% |
-| **18–21 Evening** *(10m)* | 49,548 | 574.40 | 11.78 | 123.77 | 15.00 | 138.77 | 2.25 | 34.00 | 7.00 | +95.53 | 0.00 | **+95.53** | **+4,733,085.19** | 9.15 | 66.11% |
-| **22–23 Late Eve** *(10m)* | 14,656 | 575.48 | 11.74 | 124.02 | 15.00 | 139.02 | 2.34 | 42.00 | 7.00 | +87.68 | 0.00 | **+87.68** | **+1,285,102.00** | 9.09 | 67.34% |
+| Hour band | Orders | GMV | Disc. | Goods Margin | Fee | Net Rev. | Rider | Pack. | Var. CM | Store Cost | **CM / order** | **Total CM (Rs.)** | Avg. min | On-time % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **00-03 Night** *(15m)* | 29,343 | 475.08 | 10.84 | 102.13 | 11.58 | 113.71 | 58.00 | 7.00 | +48.71 | 70.23 | **−21.52** | **−631,513.43** | 12.51 | 80.31% |
+| **06-11 Morning** *(10m)* | 30,545 | 573.51 | 11.63 | 123.61 | 15.00 | 138.61 | 34.00 | 7.00 | +97.61 | 0.00 | **+97.61** | **+2,981,613.32** | 9.12 | 66.46% |
+| **12-17 Afternoon** *(10m)* | 49,634 | 577.25 | 11.72 | 124.42 | 15.00 | 139.42 | 34.00 | 7.00 | +98.42 | 0.00 | **+98.42** | **+4,884,796.40** | 9.10 | 66.91% |
+| **18-21 Evening** *(10m)* | 49,548 | 574.40 | 11.78 | 123.77 | 15.00 | 138.77 | 34.00 | 7.00 | +97.77 | 0.00 | **+97.77** | **+4,844,531.53** | 9.15 | 66.11% |
+| **22-23 Late Eve** *(10m)* | 14,656 | 575.48 | 11.74 | 124.02 | 15.00 | 139.02 | 42.00 | 7.00 | +90.02 | 0.00 | **+90.02** | **+1,319,372.51** | 9.09 | 67.34% |
 
 *Promise nuance:* Night has a **15-minute promise** while day has a **10-minute promise**. Higher night on-time % (**80.31%** vs. **66.58%**) hides that night deliveries take **3.39 min longer on average** (**12.51 min** vs. **9.12 min**).
 
@@ -99,43 +101,43 @@ Full report: [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) · Code: [unit_economics.py]
 
 | City | Night Orders | Orders / store-night (actual) | Var. CM / order | Store Cost / order | **CM / order** | **Total Night CM (Rs.)** | BE needed (blended) | BE needed (@ Rs. 25 fee) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Hyderabad** | 5,061 | 22.59 | +47.12 | 101.80 | **−54.67** | −276,700.42 | 48.81 | 37.64 |
-| **Gurugram** | 5,239 | 23.39 | +44.85 | 98.34 | **−53.49** | −280,221.90 | 51.28 | 39.62 |
-| **Mumbai** | 8,973 | 40.06 | +45.08 | 57.42 | **−12.34** | −110,717.87 | 51.02 | 39.01 |
-| **Bengaluru** | 10,070 | 44.96 | +46.47 | 51.16 | **−4.69** | −47,252.86 | 49.49 | 39.10 |
+| **Hyderabad** | 5,061 | 22.59 | +49.65 | 101.80 | **−52.14** | −263,896.17 | 46.32 | 36.35 |
+| **Gurugram** | 5,239 | 23.39 | +47.68 | 98.34 | **−50.65** | −265,379.95 | 48.23 | 37.66 |
+| **Mumbai** | 8,973 | 40.06 | +48.01 | 57.42 | **−9.41** | −84,421.58 | 47.91 | 37.14 |
+| **Bengaluru** | 10,070 | 44.96 | +49.39 | 51.16 | **−1.77** | −17,815.72 | 46.57 | 37.20 |
 
 ### Margin by City & Hour Band — Night vs. Day (since launch, all values Rs./order except Orders & Total CM)
 
-| City | Day / Night | Hour band | Orders | GMV | Disc. | Goods Margin | Fee | Net Rev. | 22% Ref. | Rider | Pack. | Var. CM | Store Cost | **CM / order** | **Total CM (Rs.)** |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Bengaluru | Night | 00-03 Night | 10,070 | 477.32 | 10.74 | 102.65 | 11.75 | 114.39 | 2.92 | 58.00 | 7.00 | +46.47 | 51.16 | **−4.69** | −47,252.86 |
-| Bengaluru | Day | 06-11 Morning | 10,267 | 573.55 | 11.27 | 123.70 | 15.00 | 138.70 | 2.35 | 34.00 | 7.00 | +95.35 | 0.00 | **+95.35** | +978,988.09 |
-| Bengaluru | Day | 12-17 Afternoon | 16,608 | 579.72 | 11.86 | 124.93 | 15.00 | 139.93 | 2.20 | 34.00 | 7.00 | +96.73 | 0.00 | **+96.73** | +1,606,409.68 |
-| Bengaluru | Day | 18-21 Evening | 16,847 | 570.90 | 11.71 | 123.02 | 15.00 | 138.02 | 2.38 | 34.00 | 7.00 | +94.65 | 0.00 | **+94.65** | +1,594,515.58 |
-| Bengaluru | Day | 22-23 Late Eve | 4,957 | 570.44 | 12.02 | 122.85 | 15.00 | 137.85 | 2.37 | 42.00 | 7.00 | +86.48 | 0.00 | **+86.48** | +428,684.62 |
-| Gurugram | Night | 00-03 Night | 5,239 | 471.39 | 10.92 | 101.30 | 11.38 | 112.68 | 2.83 | 58.00 | 7.00 | +44.85 | 98.34 | **−53.49** | −280,221.90 |
-| Gurugram | Day | 06-11 Morning | 5,413 | 575.99 | 11.79 | 124.12 | 15.00 | 139.12 | 2.49 | 34.00 | 7.00 | +95.64 | 0.00 | **+95.64** | +517,693.12 |
-| Gurugram | Day | 12-17 Afternoon | 8,958 | 579.61 | 12.07 | 124.86 | 15.00 | 139.86 | 2.36 | 34.00 | 7.00 | +96.49 | 0.00 | **+96.49** | +864,395.82 |
-| Gurugram | Day | 18-21 Evening | 8,788 | 576.74 | 11.98 | 124.25 | 15.00 | 139.25 | 2.14 | 34.00 | 7.00 | +96.11 | 0.00 | **+96.11** | +844,615.46 |
-| Gurugram | Day | 22-23 Late Eve | 2,611 | 575.90 | 11.07 | 124.26 | 15.00 | 139.26 | 2.02 | 42.00 | 7.00 | +88.24 | 0.00 | **+88.24** | +230,394.94 |
-| Hyderabad | Night | 00-03 Night | 5,061 | 478.21 | 11.08 | 102.77 | 11.89 | 114.65 | 2.53 | 58.00 | 7.00 | +47.12 | 101.80 | **−54.67** | −276,700.42 |
-| Hyderabad | Day | 06-11 Morning | 5,523 | 570.68 | 11.85 | 122.94 | 15.00 | 137.94 | 2.48 | 34.00 | 7.00 | +94.46 | 0.00 | **+94.46** | +521,705.36 |
-| Hyderabad | Day | 12-17 Afternoon | 8,818 | 574.43 | 11.50 | 123.84 | 15.00 | 138.84 | 2.06 | 34.00 | 7.00 | +95.78 | 0.00 | **+95.78** | +844,630.50 |
-| Hyderabad | Day | 18-21 Evening | 8,684 | 576.82 | 12.10 | 124.24 | 15.00 | 139.24 | 2.24 | 34.00 | 7.00 | +96.00 | 0.00 | **+96.00** | +833,629.09 |
-| Hyderabad | Day | 22-23 Late Eve | 2,556 | 581.59 | 11.73 | 125.37 | 15.00 | 140.37 | 2.20 | 42.00 | 7.00 | +89.17 | 0.00 | **+89.17** | +227,911.49 |
-| Mumbai | Night | 00-03 Night | 8,973 | 472.94 | 10.77 | 101.68 | 11.33 | 113.01 | 2.93 | 58.00 | 7.00 | +45.08 | 57.42 | **−12.34** | −110,717.87 |
-| Mumbai | Day | 06-11 Morning | 9,342 | 573.71 | 11.81 | 123.62 | 15.00 | 138.62 | 2.25 | 34.00 | 7.00 | +95.36 | 0.00 | **+95.36** | +890,890.31 |
-| Mumbai | Day | 12-17 Afternoon | 15,250 | 574.81 | 11.49 | 123.93 | 15.00 | 138.93 | 2.41 | 34.00 | 7.00 | +95.51 | 0.00 | **+95.51** | +1,456,581.49 |
-| Mumbai | Day | 18-21 Evening | 15,229 | 575.53 | 11.58 | 124.07 | 15.00 | 139.07 | 2.18 | 34.00 | 7.00 | +95.89 | 0.00 | **+95.89** | +1,460,325.06 |
-| Mumbai | Day | 22-23 Late Eve | 4,532 | 577.30 | 11.82 | 124.41 | 15.00 | 139.41 | 2.56 | 42.00 | 7.00 | +87.84 | 0.00 | **+87.84** | +398,110.94 |
+| City | Day/Night | Hour band | Orders | GMV | Disc. | Goods Margin | Fee | Net Rev. | Rider | Pack. | Var. CM | Store Cost | **CM / order** | **Total CM (Rs.)** |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Bengaluru | Night | 00-03 Night | 10,070 | 477.32 | 10.74 | 102.65 | 11.75 | 114.39 | 58.00 | 7.00 | +49.39 | 51.16 | **−1.77** | −17,815.72 |
+| Bengaluru | Day | 06-11 Morning | 10,267 | 573.55 | 11.27 | 123.70 | 15.00 | 138.70 | 34.00 | 7.00 | +97.70 | 0.00 | **+97.70** | +1,003,099.57 |
+| Bengaluru | Day | 12-17 Afternoon | 16,608 | 579.72 | 11.86 | 124.93 | 15.00 | 139.93 | 34.00 | 7.00 | +98.93 | 0.00 | **+98.93** | +1,643,018.93 |
+| Bengaluru | Day | 18-21 Evening | 16,847 | 570.90 | 11.71 | 123.02 | 15.00 | 138.02 | 34.00 | 7.00 | +97.02 | 0.00 | **+97.02** | +1,634,536.59 |
+| Bengaluru | Day | 22-23 Late Eve | 4,957 | 570.44 | 12.02 | 122.85 | 15.00 | 137.85 | 42.00 | 7.00 | +88.85 | 0.00 | **+88.85** | +440,440.26 |
+| Gurugram | Night | 00-03 Night | 5,239 | 471.39 | 10.92 | 101.30 | 11.38 | 112.68 | 58.00 | 7.00 | +47.68 | 98.34 | **−50.65** | −265,379.95 |
+| Gurugram | Day | 06-11 Morning | 5,413 | 575.99 | 11.79 | 124.12 | 15.00 | 139.12 | 34.00 | 7.00 | +98.12 | 0.00 | **+98.12** | +531,149.24 |
+| Gurugram | Day | 12-17 Afternoon | 8,958 | 579.61 | 12.07 | 124.86 | 15.00 | 139.86 | 34.00 | 7.00 | +98.86 | 0.00 | **+98.86** | +885,580.60 |
+| Gurugram | Day | 18-21 Evening | 8,788 | 576.74 | 11.98 | 124.25 | 15.00 | 139.25 | 34.00 | 7.00 | +98.25 | 0.00 | **+98.25** | +863,396.05 |
+| Gurugram | Day | 22-23 Late Eve | 2,611 | 575.90 | 11.07 | 124.26 | 15.00 | 139.26 | 42.00 | 7.00 | +90.26 | 0.00 | **+90.26** | +235,676.23 |
+| Hyderabad | Night | 00-03 Night | 5,061 | 478.21 | 11.08 | 102.77 | 11.89 | 114.65 | 58.00 | 7.00 | +49.65 | 101.80 | **−52.14** | −263,896.17 |
+| Hyderabad | Day | 06-11 Morning | 5,523 | 570.68 | 11.85 | 122.94 | 15.00 | 137.94 | 34.00 | 7.00 | +96.94 | 0.00 | **+96.94** | +535,413.98 |
+| Hyderabad | Day | 12-17 Afternoon | 8,818 | 574.43 | 11.50 | 123.84 | 15.00 | 138.84 | 34.00 | 7.00 | +97.84 | 0.00 | **+97.84** | +862,791.32 |
+| Hyderabad | Day | 18-21 Evening | 8,684 | 576.82 | 12.10 | 124.24 | 15.00 | 139.24 | 34.00 | 7.00 | +98.24 | 0.00 | **+98.24** | +853,104.08 |
+| Hyderabad | Day | 22-23 Late Eve | 2,556 | 581.59 | 11.73 | 125.37 | 15.00 | 140.37 | 42.00 | 7.00 | +91.37 | 0.00 | **+91.37** | +233,539.62 |
+| Mumbai | Night | 00-03 Night | 8,973 | 472.94 | 10.77 | 101.68 | 11.33 | 113.01 | 58.00 | 7.00 | +48.01 | 57.42 | **−9.41** | −84,421.58 |
+| Mumbai | Day | 06-11 Morning | 9,342 | 573.71 | 11.81 | 123.62 | 15.00 | 138.62 | 34.00 | 7.00 | +97.62 | 0.00 | **+97.62** | +911,950.52 |
+| Mumbai | Day | 12-17 Afternoon | 15,250 | 574.81 | 11.49 | 123.93 | 15.00 | 138.93 | 34.00 | 7.00 | +97.93 | 0.00 | **+97.93** | +1,493,405.55 |
+| Mumbai | Day | 18-21 Evening | 15,229 | 575.53 | 11.58 | 124.07 | 15.00 | 139.07 | 34.00 | 7.00 | +98.07 | 0.00 | **+98.07** | +1,493,494.80 |
+| Mumbai | Day | 22-23 Late Eve | 4,532 | 577.30 | 11.82 | 124.41 | 15.00 | 139.41 | 42.00 | 7.00 | +90.41 | 0.00 | **+90.41** | +409,716.40 |
 
-**Day (+Rs. 94.88) → Night (−Rs. 24.36) bridge (−Rs. 119.25/order):** Fixed night store cost **−Rs. 70.23** (58.9%) · Rider cost **−Rs. 23.19** (19.4%) · Lower AOV net of discount **−Rs. 21.85** (18.3%) · Blended fee drop from free delivery **−Rs. 3.42** (2.9%; Rs. 393,850 waived vs. Rs. 25 on all night orders) · Higher refund loss **−Rs. 0.55** (0.5%).
+**Day (+Rs. 97.17) → Night (−Rs. 21.52) bridge (−Rs. 118.70/order):** Fixed night store cost **−Rs. 70.23** (59.2%) · Rider cost **−Rs. 23.19** (19.5%) · Lower AOV net of discount **−Rs. 21.85** (18.4%) · Blended fee drop from free delivery **−Rs. 3.42** (2.9%; Rs. 393,850 waived vs. Rs. 25 on all night orders).
 
 ---
 
 ## M3 — All 12 Business Questions & Queries
 
-Full file with multi-CTE SQL: [ANSWERS.md](ANSWERS.md) · Executable SQL: [queries.sql](queries.sql) · Runner: [run_queries.py](run_queries.py)
+Full file: [ANSWERS.md](ANSWERS.md) · Executable SQL: [queries.sql](queries.sql) · Runner: [run_queries.py](run_queries.py)
 
 | # | Question | Answer | DuckDB SQL Summary |
 |---|---|---|---|
@@ -144,13 +146,13 @@ Full file with multi-CTE SQL: [ANSWERS.md](ANSWERS.md) · Executable SQL: [queri
 | **Q03** | Share of orders since launch that are night (%) | **16.89%** (`29,343 / 173,726`) | `SELECT ROUND(100.0*COUNT(*) FILTER (WHERE is_night)/COUNT(*),2) FROM read_parquet('data/clean/orders_clean.parquet') WHERE since_launch;` |
 | **Q04** | AOV (GMV) night / day since launch | **Night:** Rs. 475.08 · **Day:** Rs. 575.30 | `SELECT day_part, ROUND(AVG(gmv),2) FROM read_parquet('data/clean/orders_clean.parquet') WHERE since_launch GROUP BY day_part;` |
 | **Q05** | On-time % night / day since launch | **Night:** **80.31%** (15m) · **Day:** **66.58%** (10m) | `SELECT day_part, ROUND(100.0*COUNT(*) FILTER (WHERE delivered_minutes<=promised_minutes)/COUNT(*),2) FROM read_parquet('data/clean/orders_clean.parquet') WHERE since_launch GROUP BY day_part;` |
-| **Q06** | CM per order night / day *(incl. 22% refund assumption; 16×56=896 store-nights)* | **Night:** **−Rs. 24.36** (−Rs. 714,893.05)<br>**Day:** **+Rs. 94.88** (+Rs. 13,699,481.55) | Cross-joins `generate_series('2026-09-28','2026-11-22')` × night-enabled stores (`queries.sql`, **Q06**). *Without 22% refund adj.: −Rs. 21.52 night / +Rs. 97.17 day.* |
-| **Q07** | City with most negative CM per night order | **Hyderabad: −Rs. 54.67/order** | Same formula grouped by city (`queries.sql`, **Q07**). *Without 22% refund adj.: Hyderabad still worst at −Rs. 52.14.* |
+| **Q06** | CM per order night / day *(official `cost_sheet.json`; 16×56=896 store-nights)* | **Night:** **−Rs. 21.52** (−Rs. 631,513.43)<br>**Day:** **+Rs. 97.17** (+Rs. 14,030,313.76) | Full SQL below (**Q06**). *Sensitivity w/ 22% refund ded.: −Rs. 24.36 night / +Rs. 94.88 day.* |
+| **Q07** | City with most negative CM per night order | **Hyderabad: −Rs. 52.14/order** | Full SQL below (**Q07**). *Sensitivity w/ 22% refund ded.: Hyderabad −Rs. 54.67.* |
 | **Q08** | Night repeat rate (2+ night orders since launch) | **85.72%** (`7,687 / 8,968`) | `WITH c AS (SELECT customer_id, COUNT(*) n FROM read_parquet('data/clean/orders_clean.parquet') WHERE since_launch AND is_night GROUP BY 1) SELECT ROUND(100.0*COUNT(*) FILTER (WHERE n>=2)/COUNT(*),2) FROM c;` |
 | **Q09** | Refund rate (refunded GMV % of GMV) | **Night:** **2.72%** · **Day:** **1.81%** | `SELECT day_part, ROUND(100.0*SUM(refund_amount)/SUM(gmv),2) FROM read_parquet('data/clean/orders_clean.parquet') WHERE since_launch GROUP BY day_part;` |
 | **Q10** | Duplicate order rows removed *(raw)* | **3,702** | `SELECT COUNT(*)-COUNT(DISTINCT (order_id, status)) FROM read_csv('data/raw/orders.csv', ...);` |
 | **Q11** | Raw rows with UTC timestamps *(raw)* | **102,224** (`30.04%`) | `SELECT COUNT(*) FILTER (WHERE RIGHT(created_at,1)='Z') FROM read_csv('data/raw/orders.csv', ...);` |
-| **Q12** | Experiment night orders/user & % lift | **FD:** `0.746706` (`15,754/21,098`) · **Ctrl:** `0.650129` (`13,589/20,902`) · **+14.85%** | `LEFT JOIN` from all 42,000 assigned users in `experiment_assignment.csv` to night orders (`queries.sql`, **Q12**). |
+| **Q12** | Experiment night orders/user & % lift | **FD:** `0.746706` (`15,754/21,098`) · **Ctrl:** `0.650129` (`13,589/20,902`) · **+14.85%** | Full SQL below (**Q12**). |
 
 ### Full Runnable DuckDB SQL for All 12 Questions (copied verbatim from `queries.sql`)
 
@@ -164,13 +166,14 @@ Full file with multi-CTE SQL: [ANSWERS.md](ANSWERS.md) · Executable SQL: [queri
 --                  deduplicated, test orders removed, refunds linked via order_id).
 --   Raw data     = data/raw/orders.csv (used directly for Q10 and Q11).
 --
--- Cost & margin assumptions:
---   Net revenue        = 0.22 * (gmv - discount) + delivery_fee
---   Refund margin loss = 0.22 * refund_amount  [USER ASSUMPTION]
---   Rider cost         = cost_rider_by_hour.csv joined on IST order hour
---   Packaging cost     = Rs. 7.00 per order
---   Night store cost   = Rs. 2,300.00 per night-enabled store per night since launch
---                        (includes store-nights with zero orders)
+-- Cost & margin assumptions (official formula from data/raw/cost_sheet.json):
+--   Net revenue      = 0.22 * (gmv - discount) + delivery_fee
+--   Refund deduction = NONE in official main formula (22% * refund_amount kept only
+--                      as a sensitivity check in run_queries.py / ANSWERS.md)
+--   Rider cost       = cost_rider_by_hour.csv joined on IST order hour
+--   Packaging cost   = Rs. 7.00 per order
+--   Night store cost = Rs. 2,300.00 per night-enabled store per night since launch
+--                      (includes store-nights with zero orders)
 
 -- === Q01: Delivered orders after cleaning (all 16 weeks) ===
 SELECT
@@ -241,7 +244,6 @@ order_costs AS (
         o.day_part,
         COUNT(*) AS orders,
         SUM(0.22 * (o.gmv - o.discount) + o.delivery_fee) AS net_revenue_inr,
-        SUM(0.22 * o.refund_amount) AS refund_margin_loss_inr,
         SUM(r.rider_cost_per_order) AS rider_cost_inr,
         SUM(7.0) AS packaging_cost_inr
     FROM read_parquet('data/clean/orders_clean.parquet') o
@@ -254,7 +256,6 @@ SELECT
     oc.day_part,
     oc.orders,
     ROUND(oc.net_revenue_inr, 2) AS net_revenue_inr,
-    ROUND(oc.refund_margin_loss_inr, 2) AS refund_margin_loss_inr,
     ROUND(oc.rider_cost_inr, 2) AS rider_cost_inr,
     ROUND(oc.packaging_cost_inr, 2) AS packaging_cost_inr,
     CASE
@@ -275,7 +276,6 @@ SELECT
     END AS store_nights_counted,
     ROUND(
         oc.net_revenue_inr
-        - oc.refund_margin_loss_inr
         - oc.rider_cost_inr
         - oc.packaging_cost_inr
         - CASE WHEN oc.day_part = 'night' THEN nsn.total_night_store_cost_inr ELSE 0.0 END,
@@ -284,7 +284,6 @@ SELECT
     ROUND(
         (
             oc.net_revenue_inr
-            - oc.refund_margin_loss_inr
             - oc.rider_cost_inr
             - oc.packaging_cost_inr
             - CASE WHEN oc.day_part = 'night' THEN nsn.total_night_store_cost_inr ELSE 0.0 END
@@ -317,7 +316,6 @@ city_order_costs AS (
         o.city,
         COUNT(*) AS night_orders,
         SUM(0.22 * (o.gmv - o.discount) + o.delivery_fee) AS net_revenue_inr,
-        SUM(0.22 * o.refund_amount) AS refund_margin_loss_inr,
         SUM(r.rider_cost_per_order) AS rider_cost_inr,
         SUM(7.0) AS packaging_cost_inr
     FROM read_parquet('data/clean/orders_clean.parquet') o
@@ -333,13 +331,11 @@ SELECT
     csc.total_nights,
     csc.store_nights,
     ROUND(coc.net_revenue_inr, 2) AS net_revenue_inr,
-    ROUND(coc.refund_margin_loss_inr, 2) AS refund_margin_loss_inr,
     ROUND(coc.rider_cost_inr, 2) AS rider_cost_inr,
     ROUND(coc.packaging_cost_inr, 2) AS packaging_cost_inr,
     ROUND(csc.store_cost_inr, 2) AS store_cost_inr,
     ROUND(
         coc.net_revenue_inr
-        - coc.refund_margin_loss_inr
         - coc.rider_cost_inr
         - coc.packaging_cost_inr
         - csc.store_cost_inr,
@@ -348,7 +344,6 @@ SELECT
     ROUND(
         (
             coc.net_revenue_inr
-            - coc.refund_margin_loss_inr
             - coc.rider_cost_inr
             - coc.packaging_cost_inr
             - csc.store_cost_inr
@@ -468,25 +463,25 @@ Full readout: [EXPERIMENT.md](EXPERIMENT.md) · Code: [experiment.py](experiment
 | Night orders / assigned user (`n = 42k`) | 0.7467 | 0.6501 | +0.0966 [+0.0670, +0.1262] | **+14.85%** | **1.66 × 10⁻¹⁰** |
 | Night orders / night buyer (`n = 8,968`) | 3.4685 | 3.0703 | +0.3982 [+0.3291, +0.4674] | +12.97% | 2.17 × 10⁻²⁹ |
 | Night AOV (order level, `n = 29,343`) | Rs. 475.54 | Rs. 474.54 | +Rs. 0.99 [−4.19, +6.18] | +0.21% | 0.7072 |
-| Night variable CM / order (order level) | Rs. 34.43 | Rs. 59.13 | −Rs. 24.70 [−25.86, −23.54] | **−41.77%** | < 10⁻¹⁰⁰ |
-| Night profit / user *(shared Rs. 49.07 store cost)* | −Rs. 23.36 | −Rs. 10.62 | **−Rs. 12.73** [−14.35, −11.12] | — | **7.31 × 10⁻⁵⁴** |
+| Night variable CM / order (order level) | Rs. 37.26 | Rs. 61.99 | −Rs. 24.73 [−25.86, −23.59] | **−39.89%** | < 10⁻¹⁰⁰ |
+| Night profit / user *(shared Rs. 49.07 store cost)* | −Rs. 21.25 | −Rs. 8.77 | **−Rs. 12.48** [−14.16, −10.80] | — | **5.50 × 10⁻⁴⁸** |
 | Day orders / assigned user (`n = 42k`) | 3.4539 | 3.4213 | +0.0326 [−0.0260, +0.0912] | +0.95% | 0.2752 |
-| Total profit / user (day + night) | Rs. 305.30 | Rs. 313.05 | **−Rs. 7.75** [−13.93, −1.57] | −2.48% | **0.0140** |
+| Total profit / user (day + night) | Rs. 315.30 | Rs. 322.77 | **−Rs. 7.47** [−13.77, −1.16] | −2.31% | **0.0204** |
 
-*(Order-share store-cost allocation sensitivity gives an even wider gap: `−Rs. 26.73/user` FD vs. `−Rs. 7.22/user` control.)*
+*(Order-share store-cost allocation sensitivity: `−Rs. 24.62/user` FD vs. `−Rs. 5.36/user` control. Full 8-item uncertainty checklist is in [EXPERIMENT.md](EXPERIMENT.md).)*
 
 ### Weekly novelty effect (Weeks 9–16)
 
 | Week | Start | FD / user | Ctrl / user | **% Lift [95% CI]** | p-value | Var. CM diff / user |
 |---:|---|---:|---:|---|---:|---:|
-| **9** | 2026-09-28 | 0.10840 | 0.07937 | **+36.57%** [+26.6, +46.5%] | 5.6 × 10⁻¹⁷ | −Rs. 0.84 |
-| **10** | 2026-10-05 | 0.10034 | 0.07889 | **+27.19%** [+17.9, +36.5%] | 1.3 × 10⁻¹⁰ | −Rs. 1.26 |
-| **11** | 2026-10-12 | 0.09536 | 0.08511 | **+12.05%** [+3.9, +20.3%] | 0.0023 | −Rs. 1.78 |
-| **12** | 2026-10-19 | 0.09044 | 0.07904 | **+14.42%** [+5.9, +22.9%] | 0.0004 | −Rs. 1.59 |
-| **13** | 2026-10-26 | 0.08830 | 0.08014 | **+10.19%** [+1.9, +18.5%] | 0.0112 | −Rs. 1.71 |
-| **14** | 2026-11-02 | 0.09167 | 0.08148 | **+12.51%** [+4.2, +20.8%] | 0.0017 | −Rs. 1.63 |
-| **15** | 2026-11-09 | 0.08797 | 0.08186 | **+7.47%** [−0.7, +15.6%] | 0.0620 | −Rs. 1.78 |
-| **16** | 2026-11-16 | 0.08423 | 0.08425 | **−0.03%** [−7.5, +7.4%] | 0.9940 | −Rs. 2.15 |
+| **9** | 2026-09-28 | 0.10840 | 0.07937 | **+36.57%** [+26.6, +46.5%] | 5.61e-17 | −Rs. 0.77 |
+| **10** | 2026-10-05 | 0.10034 | 0.07889 | **+27.19%** [+17.9, +36.5%] | 1.31e-10 | −Rs. 1.18 |
+| **11** | 2026-10-12 | 0.09536 | 0.08511 | **+12.05%** [+3.9, +20.2%] | 0.00233 | −Rs. 1.76 |
+| **12** | 2026-10-19 | 0.09044 | 0.07904 | **+14.42%** [+5.9, +22.9%] | 0.000379 | −Rs. 1.50 |
+| **13** | 2026-10-26 | 0.08830 | 0.08014 | **+10.19%** [+1.9, +18.4%] | 0.0112 | −Rs. 1.65 |
+| **14** | 2026-11-02 | 0.09167 | 0.08148 | **+12.51%** [+4.2, +20.8%] | 0.00175 | −Rs. 1.63 |
+| **15** | 2026-11-09 | 0.08797 | 0.08186 | **+7.47%** [-0.7, +15.6%] | 0.062 | −Rs. 1.83 |
+| **16** | 2026-11-16 | 0.08423 | 0.08425 | **-0.03%** [-7.5, +7.4%] | 0.994 | −Rs. 2.17 |
 
 Trend: **−4.258 pp/week** (`R² = 0.814`, `p = 0.0022`). Early (W9–10) **+31.90%** vs. Late (W13–16) **+7.46%** (`DiD p = 5.9 × 10⁻¹⁴`).
 
@@ -496,16 +491,16 @@ Trend: **−4.258 pp/week** (`R² = 0.814`, `p = 0.0022`). Early (W9–10) **+31
 
 - **Live URL (Streamlit Community Cloud):** https://zippto-night-owl-klclptdiovsfoe95eljrrp.streamlit.app/
 - **Source code:** [app.py](app.py) · Data builder: [build_app_data.py](build_app_data.py) · Dependencies: [requirements.txt](requirements.txt) · Compact data: `data/app/` (**2.53 MB**, relative paths).
-- **Features:** Orders, Gross/Net GMV, AOV, CM/order, Repeat rate (exact customer-level `2+` orders), and On-time %; filters for Date window, City, Hour band, and Experiment group (with empty-filter protection); live store-cost allocation banner; GMV → CM waterfall; hour-band CM chart; **City → Store drill-down**; weekly experiment lift (95% CI); city break-even chart (@ ₹25 fee); and Q01–Q12 reconciliation tab.
+- **Features:** 2×3 KPI grid (Orders, Gross/Net GMV, AOV, CM/order, Repeat rate, On-time %); filters for Date window, City, Hour band, and Experiment group (with empty-filter protection); live store-cost allocation banner; GMV → CM waterfall; hour-band CM chart; **City → Store drill-down**; weekly experiment lift (95% CI); city break-even chart (@ ₹25 fee); and Q01–Q12 reconciliation tab.
 
 ---
 
 ## M7 — AI Judgment (from [AI_LOG.md](AI_LOG.md))
 
 - **Where AI helped:** Quickly profiled all 9 raw files to uncover every planted data issue (`legacy_pos` UTC timestamps, trailing-space city variants, duplicates hidden across systems, 6-hour refund offset), generated assertion-checked pipelines (`clean.py`, `queries.sql`, `unit_economics.py`, `experiment.py`, `app.py`), and spotted the novelty fade (`+36.57% → −0.03%`) plus Bengaluru's control-only break-even.
-- **How we checked it:** Cross-checked row counts and totals across DuckDB SQL, Python scripts, and `app.py` (exact match to Step 1 checkpoints `102,224` / `3,702` / `316,981` and Step 2 `ANSWERS.md` Q01–Q12 to `< Rs. 0.02`); ran sensitivity checks without the 22% refund assumption and with order-share store-cost allocation; diagnosed pre-launch imbalance correlation (`r = 0.0023`); tested empty-filter and day-only filter edge cases in `app.py`; and ran a secret/PII scan before pushing.
+- **How we checked it:** Cross-checked row counts and totals across DuckDB SQL, Python scripts, and `app.py` (exact match to Step 1 checkpoints `102,224` / `3,702` / `316,981` and Step 2 `ANSWERS.md` Q01–Q12 to `< Rs. 0.02`); verified live dashboard against fresh DuckDB SQL; ran sensitivity checks with 22% refund deduction and with order-share store-cost allocation; diagnosed pre-launch imbalance correlation (`r = 0.0023`); tested empty-filter and day-only filter edge cases; and ran a secret/PII scan before pushing.
 - **Where AI was wrong (real mistakes caught & fixed):**
-  1. **Swapped break-even phrasing in Step 3 chat summary:** Line 1 wrote `50.14 needed vs. 32.75 actual`, and the next city bullets flipped silently to `actual vs. needed` (`44.96 vs. 49.49`, etc.). The `UNIT_ECONOMICS.md` table columns were accurate, so we updated the text bullets to label every number explicitly as `actual` or `needed` and logged it.
-  2. **Empty-filter crash in `app.py` (pandas 3 + PyArrow):** Calling `calc_store_cost_allocation` with empty filter lists threw `TypeError: Can only string multiply by an integer.` on an empty Arrow string Series. Fixed by casting `.astype("float64")` before multiplying.
-  3. **18 local Windows paths caught before push:** Our pre-push privacy scan caught `file:///c:/Users/...` links inside 4 markdown reports; all 18 were replaced with clean relative GitHub links.
-  4. **Minor earlier catches:** Initial raw-order diagnostic flip counter shifted by 118 rows (`15,602 → 15,484`) when `clean.py` sorted to prefer `app` over `legacy_pos` (final IST data identical); PowerShell quoting broke an inline DuckDB check (moved SQL into `queries.sql`); Q12 float display fixed with `::BIGINT`.
+  1. **Added a refund deduction not in the official formula:** Earlier versions subtracted `22% × refund_amount` in the main margin formula. During the final audit against `data/raw/cost_sheet.json`, we saw the official formula has **no refund deduction**. We switched every script, query, dashboard, and report to the official formula and kept `−22% × refund_amount` strictly as a sensitivity check.
+  2. **Swapped break-even phrasing in Step 3 chat summary:** Line 1 wrote `50.14 needed vs. 32.75 actual`, and the next city bullets flipped silently to `actual vs. needed`. Updated `UNIT_ECONOMICS.md` bullets to label every number explicitly as `actual` or `needed`.
+  3. **Empty-filter crash in `app.py` (pandas 3 + PyArrow):** Calling `calc_store_cost_allocation` with empty filter lists threw `TypeError: Can only string multiply by an integer.` on an empty Arrow string Series. Fixed by casting `.astype("float64")`.
+  4. **Pre-push privacy & UI catches:** Replaced 18 local Windows paths inside 4 markdown files with relative GitHub links before pushing, changed the Streamlit KPI grid from 1×6 (which truncated values with `...`) to 2×3, and replaced `"faded to zero"` with `"no significant lift by Week 16 (−0.03%, 95% CI −7.5% to +7.4%)"`.
